@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5157956324858502967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5033904142917808625}
+  - component: {fileID: 5612323893950944884}
+  - component: {fileID: 4229686613966620430}
+  - component: {fileID: 1322528846637233523}
+  - component: {fileID: 3564288075839736009}
+  - component: {fileID: 1985259235542880174}
+  - component: {fileID: 2864448340391203943}
+  - component: {fileID: 4463472331409538496}
+  - component: {fileID: 8760699985496652737}
+  - component: {fileID: 5550773191948298131}
+  - component: {fileID: 6163424527322733232}
+  m_Layer: 0
+  m_Name: ProgressionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5033904142917808625
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5612323893950944884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aec0b071509372448029a44d638f7df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DayManager
+  CurrentDay: 1
+  MaxDay: 4
+  DayText: {fileID: 0}
+--- !u!114 &4229686613966620430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d5bab1c2264124388225db3905c93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BusinessTimer
+  DayManager: {fileID: 5612323893950944884}
+  TimerText: {fileID: 0}
+  RemainingTime: 0
+  IsBusinessOpen: 0
+  DayDurations: 780000009600000096000000b4000000
+--- !u!114 &1322528846637233523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ee6d186c5607834d88d2409aba04fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DayConfiguration
+  CustomerCounts: 080000000c0000000f00000012000000
+  ProfitTargets: 1e000000320000004600000064000000
+  ShopRents: 0a0000000f0000001400000019000000
+  IngredientCosts: 14000000190000001e00000023000000
+  NotificationTitles:
+  - Welcome to Your Stall!
+  - New Beverage Available!
+  - Equipment Upgrade Available!
+  - New Food and Special Event!
+  NotificationMessages:
+  - Start your business by preparing and serving Laksa Sarawak.
+  - Teh C Peng Special is now available for purchase in the store.
+  - Upgrade your stove to reduce cooking time from 10 to 7 seconds.
+  - Kek Lapis is now available for purchase. Look out for a special customer!
+--- !u!114 &3564288075839736009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6583f86d3563c054582edaa952b512d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NotificationManager
+  DayManager: {fileID: 5612323893950944884}
+  DayConfiguration: {fileID: 1322528846637233523}
+  NotificationPanel: {fileID: 0}
+  TitleText: {fileID: 0}
+  MessageText: {fileID: 0}
+--- !u!114 &1985259235542880174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d348bc25f4a1e8749a91e16ccebdc974, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
+  TutorialPanel: {fileID: 0}
+  DialogueText: {fileID: 0}
+  StepText: {fileID: 0}
+  NextButton: {fileID: 0}
+  FinishButton: {fileID: 0}
+  CurrentStep: 0
+  IsTutorialCompleted: 0
+  Dialogues:
+  - Welcome to your very own food stall! I will guide you through your first business
+    day.
+  - Your goal is to serve customers, earn money and grow your food stall.
+  - Pay attention to customer orders and prepare the correct food before they lose
+    patience.
+  - Start with Laksa Sarawak. As your business grows, you can unlock new food and
+    upgrade your equipment.
+  - Ready to begin? Let's get your food stall ready for business!
+--- !u!114 &2864448340391203943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b79a512ace051a47aac10bcc445a0ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CookingTutorialManager
+  TutorialPanel: {fileID: 0}
+  DialoguePanel: {fileID: 0}
+  CookingTutorialPanel: {fileID: 0}
+  InstructionText: {fileID: 0}
+  CookingStepText: {fileID: 0}
+  CurrentStep: 0
+  IsCookingTutorialActive: 0
+  IsCookingTutorialCompleted: 0
+  RequiredActions:
+  - Bowl
+  - RiceVermicelli
+  - LaksaBroth
+  - Prawn
+  - EggStrips
+  - Garnish
+  - Cook
+  - Serve
+  Instructions:
+  - Tap the bowl to begin preparing Laksa Sarawak.
+  - Add the rice vermicelli.
+  - Add the laksa broth.
+  - Add the prawns.
+  - Add the egg strips.
+  - Add the garnish.
+  - Cook the Laksa Sarawak and wait until it is ready.
+  - Serve the completed Laksa Sarawak to the customer.
+--- !u!114 &4463472331409538496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87b64a792d3bc544bdf617d814b1f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DailyObjectiveManager
+  DayManager: {fileID: 5612323893950944884}
+  DayConfiguration: {fileID: 1322528846637233523}
+  ProfitTargetText: {fileID: 0}
+  ProfitTarget: 0
+  DailyProfit: 0
+  IsTargetAchieved: 0
+--- !u!114 &8760699985496652737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e09c31dac518774fa1aa2b53ab987d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnlockManager
+  DayManager: {fileID: 5612323893950944884}
+  IsLaksaEligible: 0
+  IsTehCPengEligible: 0
+  IsStoveUpgradeEligible: 0
+  IsKekLapisEligible: 0
+--- !u!114 &5550773191948298131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96e33346975ae0408ffca5a5901ecf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialCustomerManager
+  DayManager: {fileID: 5612323893950944884}
+  BusinessTimer: {fileID: 4229686613966620430}
+  RequiredDay: 4
+  TriggerTime: 60
+  SpecialBonus: 100
+  ElapsedBusinessTime: 0
+  HasEventTriggered: 0
+  IsSpecialCustomerActive: 0
+  IsSpecialOrderCompleted: 0
+  BonusEarned: 0
+--- !u!114 &6163424527322733232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5157956324858502967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 860d5da070712fb4fae9a9e203d43c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveManager
+  DayManager: {fileID: 5612323893950944884}
+  TutorialManager: {fileID: 1985259235542880174}
+  CookingTutorialManager: {fileID: 2864448340391203943}
+  HasSavedGame: 0
