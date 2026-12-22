@@ -3,11 +3,14 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class CookingManager : MonoBehaviour
 {
     public TMP_Text cookingText;
     public TMP_Text stoveTimerText;
+    public GameObject cookingIndicator;
+    public Slider cookingProgressBar;
 
     public Sprite fullPot;
     public Sprite halfPot;
@@ -32,6 +35,9 @@ public class CookingManager : MonoBehaviour
 
     public void SelectIngredient(string ingredient)
     {
+
+        FindAnyObjectByType<TrashManager>().SelectLaksa();
+
         if (selectedIngredients.Contains(ingredient))
             return;
 
@@ -93,8 +99,12 @@ public class CookingManager : MonoBehaviour
     private void Start()
     {
         brothServings = Mathf.Max(1, brothServings);
+
         laksaPotImage.sprite = emptyPot;
         bowlDisplay.sprite = emptyBowl;
+
+        cookingIndicator.SetActive(false);
+        cookingProgressBar.value = 0f;
     }
 
     public void StartCookingBroth()
@@ -155,16 +165,27 @@ public class CookingManager : MonoBehaviour
     private IEnumerator CookBroth()
     {
         isCooking = true;
+
         float cookingTime = 10f;
+        float totalCookingTime = cookingTime;
+
+        cookingIndicator.SetActive(true);
+        cookingProgressBar.value = 0f;
 
         while (cookingTime > 0)
         {
             stoveTimerText.text = "Cooking Laksa broth...\n" +
-                               Mathf.Ceil(cookingTime) + "s";
+                                  Mathf.Ceil(cookingTime) + "s";
+
+            cookingProgressBar.value =
+                1f - (cookingTime / totalCookingTime);
 
             yield return new WaitForSeconds(1f);
+
             cookingTime -= 1f;
         }
+
+        cookingProgressBar.value = 1f;
 
         brothReady = true;
         isCooking = false;
@@ -173,6 +194,9 @@ public class CookingManager : MonoBehaviour
         laksaPotImage.sprite = fullPot;
 
         stoveTimerText.text = "Laksa broth is ready!";
+
+        cookingIndicator.SetActive(false);
+        cookingProgressBar.value = 0f;
     }
 
     public void ServeLaksa()
@@ -194,5 +218,11 @@ public class CookingManager : MonoBehaviour
         bowlDisplay.sprite = emptyBowl;
 
         cookingText.text = "Ready to prepare another Laksa!";
+    }
+
+    public void DiscardLaksa()
+    {
+        ResetLaksaBowl();
+        cookingText.text = "Laksa discarded!";
     }
 }

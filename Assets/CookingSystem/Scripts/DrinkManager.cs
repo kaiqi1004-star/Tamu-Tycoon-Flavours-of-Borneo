@@ -11,14 +11,22 @@ public class DrinkManager : MonoBehaviour
     public Button drinkSlot1;
     public Button drinkSlot2;
 
+    public GameObject drinkIndicator;
+    public Slider drinkProgressBar;
+
     public Sprite completedDrinkSprite;
 
     private bool isPreparing = false;
+
+    private Button latestPreparedDrink;
 
     private void Start()
     {
         drinkSlot1.gameObject.SetActive(false);
         drinkSlot2.gameObject.SetActive(false);
+
+        drinkIndicator.SetActive(false);
+        drinkProgressBar.value = 0f;
     }
 
     public void StartPreparingDrink()
@@ -50,14 +58,26 @@ public class DrinkManager : MonoBehaviour
     {
         isPreparing = true;
 
-        for (int seconds = 2; seconds > 0; seconds--)
+        drinkIndicator.SetActive(true);
+        drinkProgressBar.value = 0f;
+
+        float preparationTime = 2f;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < preparationTime)
         {
             drinkStatusText.text =
                 "Preparing drink...\n" +
-                seconds + "s";
+                Mathf.Ceil(preparationTime - elapsedTime) + "s";
 
-            yield return new WaitForSeconds(1f);
+            elapsedTime += Time.deltaTime;
+
+            drinkProgressBar.value = elapsedTime / preparationTime;
+
+            yield return null;
         }
+
+        drinkProgressBar.value = 1f;
 
         Image drinkImage = slot.GetComponent<Image>();
 
@@ -66,7 +86,14 @@ public class DrinkManager : MonoBehaviour
 
         slot.gameObject.SetActive(true);
 
+        latestPreparedDrink = slot;
+
+        FindAnyObjectByType<TrashManager>().SelectDrink();
+
         drinkStatusText.text = "Drink is ready!";
+
+        drinkIndicator.SetActive(false);
+        drinkProgressBar.value = 0f;
 
         isPreparing = false;
     }
@@ -89,5 +116,21 @@ public class DrinkManager : MonoBehaviour
         slot.gameObject.SetActive(false);
 
         drinkStatusText.text = "Drink served!";
+    }
+
+    public void DiscardDrink()
+    {
+        if (latestPreparedDrink != null &&
+            latestPreparedDrink.gameObject.activeSelf)
+        {
+            latestPreparedDrink.gameObject.SetActive(false);
+            latestPreparedDrink = null;
+
+            drinkStatusText.text = "Drink discarded!";
+        }
+        else
+        {
+            drinkStatusText.text = "No prepared drink to discard!";
+        }
     }
 }
