@@ -17,6 +17,10 @@ public class CookingManager : MonoBehaviour
     public Sprite emptyPot;
     public UnityEngine.UI.Image laksaPotImage;
 
+    public Sprite basicStove;
+    public Sprite upgradedStove;
+    public Image stoveImage;
+
     public UnityEngine.UI.Image bowlDisplay;
 
     public Sprite emptyBowl;
@@ -30,8 +34,26 @@ public class CookingManager : MonoBehaviour
     private bool brothReady = false;
     private bool isCooking = false;
 
+    public bool IsStoveUpgraded = false;
+
+    public float cookingTime = 10f;
+
+    public void SetStoveUpgrade(bool upgraded)
+    {
+        IsStoveUpgraded = upgraded;
+
+        stoveImage.sprite = upgraded
+            ? upgradedStove
+            : basicStove;
+    }
+
     public int brothServings = 2;
     private int remainingServings = 0;
+
+    public bool IsLaksaReady
+    {
+        get { return selectedIngredients.Contains("Garnish"); }
+    }
 
     public void SelectIngredient(string ingredient)
     {
@@ -100,6 +122,10 @@ public class CookingManager : MonoBehaviour
     {
         brothServings = Mathf.Max(1, brothServings);
 
+        cookingTime = 10f;
+
+        stoveImage.sprite = basicStove;
+
         laksaPotImage.sprite = emptyPot;
         bowlDisplay.sprite = emptyBowl;
 
@@ -166,23 +192,23 @@ public class CookingManager : MonoBehaviour
     {
         isCooking = true;
 
-        float cookingTime = 10f;
-        float totalCookingTime = cookingTime;
+        float currentCookingTime = IsStoveUpgraded ? 7f : cookingTime;
+        float totalCookingTime = currentCookingTime;
 
         cookingIndicator.SetActive(true);
         cookingProgressBar.value = 0f;
 
-        while (cookingTime > 0)
+        while (currentCookingTime > 0)
         {
             stoveTimerText.text = "Cooking Laksa broth...\n" +
-                                  Mathf.Ceil(cookingTime) + "s";
+                                  Mathf.Ceil(currentCookingTime) + "s";
 
             cookingProgressBar.value =
-                1f - (cookingTime / totalCookingTime);
+                1f - (currentCookingTime / totalCookingTime);
 
             yield return new WaitForSeconds(1f);
 
-            cookingTime -= 1f;
+            currentCookingTime -= 1f;
         }
 
         cookingProgressBar.value = 1f;
@@ -210,6 +236,15 @@ public class CookingManager : MonoBehaviour
         cookingText.text = "Laksa served to customer!";
 
         ResetLaksaBowl();
+    }
+
+    public bool TryServeLaksa()
+    {
+        if (!IsLaksaReady)
+            return false;
+
+        ResetLaksaBowl();
+        return true;
     }
 
     public void ResetLaksaBowl()

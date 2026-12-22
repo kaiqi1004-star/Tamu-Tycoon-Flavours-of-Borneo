@@ -20,6 +20,15 @@ public class DrinkManager : MonoBehaviour
 
     private Button latestPreparedDrink;
 
+    public bool HasPreparedDrink
+    {
+        get
+        {
+            return (drinkSlot1.gameObject.activeSelf ||
+                    drinkSlot2.gameObject.activeSelf);
+        }
+    }
+
     private void Start()
     {
         drinkSlot1.gameObject.SetActive(false);
@@ -61,7 +70,7 @@ public class DrinkManager : MonoBehaviour
         drinkIndicator.SetActive(true);
         drinkProgressBar.value = 0f;
 
-        float preparationTime = 2f;
+        float preparationTime = 3f;
         float elapsedTime = 0f;
 
         while (elapsedTime < preparationTime)
@@ -106,6 +115,23 @@ public class DrinkManager : MonoBehaviour
     public void ServeDrink2()
     {
         ServeDrink(drinkSlot2);
+    }
+
+    public bool TryServeDrink()
+    {
+        if (drinkSlot1.gameObject.activeSelf)
+        {
+            ServeDrink(drinkSlot1);
+            return true;
+        }
+
+        if (drinkSlot2.gameObject.activeSelf)
+        {
+            ServeDrink(drinkSlot2);
+            return true;
+        }
+
+        return false;
     }
 
     private void ServeDrink(Button slot)

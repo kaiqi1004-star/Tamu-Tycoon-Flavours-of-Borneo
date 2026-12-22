@@ -5,6 +5,11 @@ public class CakeManager : MonoBehaviour
 {
     public GameObject cakeSlice;
 
+    public bool IsCakeReady
+    {
+        get { return cakeSlice.activeSelf; }
+    }
+
     public void PrepareCake()
     {
         FindAnyObjectByType<TrashManager>().SelectCake();
@@ -21,6 +26,15 @@ public class CakeManager : MonoBehaviour
             return;
 
         cakeSlice.SetActive(false);
+    }
+
+    public bool TryServeCake()
+    {
+        if (!IsCakeReady)
+            return false;
+
+        ServeCake();
+        return true;
     }
 
     public void DiscardCake()
