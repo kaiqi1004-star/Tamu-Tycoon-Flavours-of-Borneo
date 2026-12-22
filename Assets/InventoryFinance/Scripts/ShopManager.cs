@@ -4,8 +4,9 @@ using TMPro;
 
 public class ShopManager : MonoBehaviour
 {
-    [Header("Balance")]
+    [Header("Financial Display")]
     public TMP_Text balanceText;
+    public TMP_Text ingredientCostsText;
 
     [Header("Purchase Buttons")]
     public Button buyTehButton;
@@ -13,16 +14,31 @@ public class ShopManager : MonoBehaviour
     public Button buyKekLapisButton;
     public Button buyIngredientsButton;
 
-    [Header("Status")]
+    [Header("Status Message")]
     public TMP_Text statusText;
 
+    [Header("Ingredient Settings")]
+    public float ingredientPackPrice = 15f;
+
+    private void Start()
+    {
+        ShowMessage("Welcome to Tamu Shop!");
+        RefreshShopUI();
+    }
+
     private void Update()
+    {
+        RefreshShopUI();
+    }
+
+    private void RefreshShopUI()
     {
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
             return;
 
+        // Update current balance.
         if (balanceText != null)
         {
             balanceText.text =
@@ -30,14 +46,32 @@ public class ShopManager : MonoBehaviour
                 finance.balance.ToString("F2");
         }
 
+        // Update accumulated ingredient spending.
+        if (ingredientCostsText != null)
+        {
+            ingredientCostsText.text =
+                "Today's Ingredient Spending: RM" +
+                finance.ingredientCosts.ToString("F2");
+        }
+
+        // Disable items that have already been purchased.
         if (buyTehButton != null)
-            buyTehButton.interactable = !finance.tehCPengUnlocked;
+        {
+            buyTehButton.interactable =
+                !finance.tehCPengUnlocked;
+        }
 
         if (upgradeStoveButton != null)
-            upgradeStoveButton.interactable = !finance.stoveUpgraded;
+        {
+            upgradeStoveButton.interactable =
+                !finance.stoveUpgraded;
+        }
 
         if (buyKekLapisButton != null)
-            buyKekLapisButton.interactable = !finance.kekLapisUnlocked;
+        {
+            buyKekLapisButton.interactable =
+                !finance.kekLapisUnlocked;
+        }
     }
 
     public void BuyTehCPeng()
@@ -45,7 +79,10 @@ public class ShopManager : MonoBehaviour
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
+        {
+            ShowMessage("Finance system unavailable!");
             return;
+        }
 
         if (finance.tehCPengUnlocked)
         {
@@ -55,12 +92,16 @@ public class ShopManager : MonoBehaviour
 
         if (finance.balance < finance.tehCPengUnlockCost)
         {
-            ShowMessage("Not enough money!");
+            ShowMessage("Not enough money to unlock Teh C Peng!");
             return;
         }
 
         finance.UnlockTehCPeng();
-        ShowMessage("Teh C Peng unlocked!");
+
+        if (finance.tehCPengUnlocked)
+            ShowMessage("Teh C Peng unlocked successfully!");
+
+        RefreshShopUI();
     }
 
     public void BuyStoveUpgrade()
@@ -68,7 +109,10 @@ public class ShopManager : MonoBehaviour
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
+        {
+            ShowMessage("Finance system unavailable!");
             return;
+        }
 
         if (finance.stoveUpgraded)
         {
@@ -78,12 +122,16 @@ public class ShopManager : MonoBehaviour
 
         if (finance.balance < finance.stoveUpgradeCost)
         {
-            ShowMessage("Not enough money!");
+            ShowMessage("Not enough money to upgrade stove!");
             return;
         }
 
         finance.UpgradeStove();
-        ShowMessage("Stove upgraded!");
+
+        if (finance.stoveUpgraded)
+            ShowMessage("Stove upgraded successfully!");
+
+        RefreshShopUI();
     }
 
     public void BuyKekLapis()
@@ -91,7 +139,10 @@ public class ShopManager : MonoBehaviour
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
+        {
+            ShowMessage("Finance system unavailable!");
             return;
+        }
 
         if (finance.kekLapisUnlocked)
         {
@@ -101,12 +152,16 @@ public class ShopManager : MonoBehaviour
 
         if (finance.balance < finance.kekLapisUnlockCost)
         {
-            ShowMessage("Not enough money!");
+            ShowMessage("Not enough money to unlock Kek Lapis!");
             return;
         }
 
         finance.UnlockKekLapis();
-        ShowMessage("Kek Lapis unlocked!");
+
+        if (finance.kekLapisUnlocked)
+            ShowMessage("Kek Lapis unlocked successfully!");
+
+        RefreshShopUI();
     }
 
     public void BuyIngredients()
@@ -114,18 +169,32 @@ public class ShopManager : MonoBehaviour
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
+        {
+            ShowMessage("Finance system unavailable!");
             return;
+        }
 
-        if (finance.BuyIngredients(15f))
-            ShowMessage("Ingredients purchased!");
+        if (finance.BuyIngredients(ingredientPackPrice))
+        {
+            ShowMessage(
+                "Ingredients purchased! Cost: RM" +
+                ingredientPackPrice.ToString("F2")
+            );
+        }
         else
-            ShowMessage("Unable to purchase ingredients!");
+        {
+            ShowMessage("Not enough money to buy ingredients!");
+        }
+
+        RefreshShopUI();
     }
 
     private void ShowMessage(string message)
     {
         if (statusText != null)
+        {
             statusText.text = message;
+        }
 
         Debug.Log(message);
     }
