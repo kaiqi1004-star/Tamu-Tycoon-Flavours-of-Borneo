@@ -6,6 +6,21 @@ public class FinanceManager : MonoBehaviour
     // Make FinanceManager accessible from other scripts.
     public static FinanceManager Instance { get; private set; }
 
+    [Header("Food Selling Prices")]
+    public float laksaPrice = 8f;
+    public float tehCPengPrice = 3f;
+    public float kekLapisPrice = 12f;
+
+    [Header("Shop Purchase Prices")]
+    public float tehCPengUnlockCost = 30f;
+    public float stoveUpgradeCost = 50f;
+    public float kekLapisUnlockCost = 80f;
+
+    [Header("Purchased Upgrades")]
+    public bool tehCPengUnlocked = false;
+    public bool stoveUpgraded = false;
+    public bool kekLapisUnlocked = false;
+
     [Header("Player Money")]
     public float startingBalance = 100f;
     public float balance;
@@ -15,7 +30,7 @@ public class FinanceManager : MonoBehaviour
     public float dailyTips;
     public float ingredientCosts;
     public float equipmentCosts;
-    public float dailyRent = 10f;
+    public float dailyRent = 50f;
     public float dailyProfit;
 
     private bool dayEnded = false;
@@ -146,5 +161,112 @@ public class FinanceManager : MonoBehaviour
 
         Debug.Log("A new business day has started!");
         Debug.Log("Current Balance: RM" + balance);
+    }
+
+    // Temporary testing methods
+
+    public void TestAddRevenue()
+    {
+        AddRevenue(20f);
+    }
+
+    public void TestAddTips()
+    {
+        AddTips(5f);
+    }
+
+    public void TestBuyIngredients()
+    {
+        BuyIngredients(15f);
+    }
+
+    public void TestBuyEquipment()
+    {
+        BuyEquipment(50f);
+    }
+
+    public void TestEndDay()
+    {
+        EndDay();
+    }
+
+    public void TestStartNewDay()
+    {
+        StartNewDay();
+    }
+
+    // Sell Laksa Sarawak
+    public void SellLaksa()
+    {
+        AddRevenue(laksaPrice);
+    }
+
+    // Sell Teh C Peng Special
+    public void SellTehCPeng()
+    {
+        if (!tehCPengUnlocked)
+        {
+            Debug.Log("Teh C Peng is still locked!");
+            return;
+        }
+
+        AddRevenue(tehCPengPrice);
+    }
+
+    // Sell Kek Lapis Sarawak
+    public void SellKekLapis()
+    {
+        if (!kekLapisUnlocked)
+        {
+            Debug.Log("Kek Lapis is still locked!");
+            return;
+        }
+
+        AddRevenue(kekLapisPrice);
+    }
+
+    public void UnlockTehCPeng()
+    {
+        if (tehCPengUnlocked)
+        {
+            Debug.Log("Teh C Peng already unlocked!");
+            return;
+        }
+
+        if (BuyEquipment(tehCPengUnlockCost))
+        {
+            tehCPengUnlocked = true;
+            Debug.Log("Teh C Peng unlocked!");
+        }
+    }
+
+    public void UpgradeStove()
+    {
+        if (stoveUpgraded)
+        {
+            Debug.Log("Stove already upgraded!");
+            return;
+        }
+
+        if (BuyEquipment(stoveUpgradeCost))
+        {
+            stoveUpgraded = true;
+            Debug.Log("Stove upgraded!");
+        }
+    }
+
+    public void UnlockKekLapis()
+    {
+        if (kekLapisUnlocked)
+        {
+            Debug.Log("Kek Lapis already unlocked!");
+            return;
+        }
+
+        if (BuyEquipment(kekLapisUnlockCost))
+        {
+            kekLapisUnlocked = true;
+            Debug.Log("Kek Lapis unlocked!");
+        }
     }
 }
