@@ -1178,7 +1178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a825d5cbf1559645b1c358b3f25a35f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSatisfaction
-  waitingTime: 30
+  waitingTime: 45
 --- !u!1 &1531460430
 GameObject:
   m_ObjectHideFlags: 0
