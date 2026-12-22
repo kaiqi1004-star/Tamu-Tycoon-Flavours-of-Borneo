@@ -7,6 +7,7 @@ public class ShopManager : MonoBehaviour
     [Header("Financial Display")]
     public TMP_Text balanceText;
     public TMP_Text ingredientCostsText;
+    public TMP_Text stockText;
 
     [Header("Purchase Buttons")]
     public Button buyTehButton;
@@ -54,6 +55,14 @@ public class ShopManager : MonoBehaviour
                 finance.ingredientCosts.ToString("F2");
         }
 
+        if (stockText != null && InventoryManager.Instance != null)
+        {
+            stockText.text =
+                "Laksa Stock: " +
+                InventoryManager.Instance.laksaPortions +
+                " portions";
+        }
+
         // Disable items that have already been purchased.
         if (buyTehButton != null)
         {
@@ -73,6 +82,8 @@ public class ShopManager : MonoBehaviour
                 !finance.kekLapisUnlocked;
         }
     }
+
+
 
     public void BuyTehCPeng()
     {
@@ -167,18 +178,22 @@ public class ShopManager : MonoBehaviour
     public void BuyIngredients()
     {
         FinanceManager finance = FinanceManager.Instance;
+        InventoryManager inventory = InventoryManager.Instance;
 
-        if (finance == null)
+        if (finance == null || inventory == null)
         {
-            ShowMessage("Finance system unavailable!");
+            ShowMessage("Finance or inventory system unavailable!");
             return;
         }
 
         if (finance.BuyIngredients(ingredientPackPrice))
         {
+            inventory.AddIngredientPack();
+
             ShowMessage(
-                "Ingredients purchased! Cost: RM" +
-                ingredientPackPrice.ToString("F2")
+                "Ingredient Pack purchased! +" +
+                inventory.portionsPerPack +
+                " Laksa portions."
             );
         }
         else
