@@ -1,9 +1,12 @@
 
 using UnityEngine;
+using TMPro;
 
 public class CakeManager : MonoBehaviour
 {
     public GameObject cakeSlice;
+
+    public TMP_Text cakeStatusText;
 
     public bool IsCakeReady
     {
@@ -12,6 +15,14 @@ public class CakeManager : MonoBehaviour
 
     public void PrepareCake()
     {
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (finance == null || !finance.kekLapisUnlocked)
+        {
+            cakeStatusText.text = "Kek Lapis is locked!";
+            return;
+        }
+
         FindAnyObjectByType<TrashManager>().SelectCake();
 
         if (cakeSlice.activeSelf)

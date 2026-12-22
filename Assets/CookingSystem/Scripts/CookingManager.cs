@@ -77,6 +77,13 @@ public class CookingManager : MonoBehaviour
                 return;
             }
 
+            if (InventoryManager.Instance == null ||
+                !InventoryManager.Instance.UseLaksaIngredients())
+            {
+                cookingText.text = "Not enough Laksa ingredients!";
+                return;
+            }
+
             selectedIngredients.Add("Bihun");
             bowlDisplay.sprite = bihunBowl;
         }
@@ -124,7 +131,9 @@ public class CookingManager : MonoBehaviour
 
         cookingTime = 10f;
 
-        stoveImage.sprite = basicStove;
+        FinanceManager finance = FinanceManager.Instance;
+
+        SetStoveUpgrade(finance != null && finance.stoveUpgraded);
 
         laksaPotImage.sprite = emptyPot;
         bowlDisplay.sprite = emptyBowl;

@@ -40,6 +40,15 @@ public class DrinkManager : MonoBehaviour
 
     public void StartPreparingDrink()
     {
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (finance == null || !finance.tehCPengUnlocked)
+        {
+            drinkStatusText.text = "Teh C Peng is locked!";
+            return;
+        }
+
         if (isPreparing)
             return;
 
