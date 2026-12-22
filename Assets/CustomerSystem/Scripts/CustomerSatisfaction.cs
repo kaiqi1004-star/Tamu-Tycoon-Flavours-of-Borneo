@@ -14,7 +14,6 @@ public class CustomerSatisfaction : MonoBehaviour
     [Header("Customer UI")]
     public CustomerUIFollow uiFollow;
     public CustomerUIFollow bubbleFollow;
-    public RandomOrderGenerator orderGenerator;
 
     private Slider slider;
     private Image fillImage;
@@ -34,15 +33,11 @@ public class CustomerSatisfaction : MonoBehaviour
         if (slider != null)
         {
             fillImage = slider.fillRect.GetComponent<Image>();
-
             slider.minValue = 0;
             slider.maxValue = 100;
-            slider.value = initialSatisfaction;
         }
 
-        satisfaction = initialSatisfaction;
-
-        // Hide both UI elements at the beginning
+        ResetSatisfaction();
         HideCustomerUI();
     }
 
@@ -56,26 +51,10 @@ public class CustomerSatisfaction : MonoBehaviour
         satisfaction = initialSatisfaction;
         isWaiting = true;
 
-        // Generate random customer order
-        if (orderGenerator != null && bubbleFollow != null)
-        {
-            string order = orderGenerator.GenerateOrder();
-
-            bubbleFollow.SetOrderDetails(
-                "1x " + order
-            );
-        }
-
         UpdateSlider();
+        ShowCustomerUI();
 
-        // Show both UI
-        if (uiFollow != null)
-            uiFollow.ShowSlider();
-
-        if (bubbleFollow != null)
-            bubbleFollow.ShowSlider();
-
-        Debug.Log("Customer order generated!");
+        Debug.Log("Customer started waiting.");
     }
 
     void Update()
@@ -85,27 +64,20 @@ public class CustomerSatisfaction : MonoBehaviour
 
         remainingTime -= Time.deltaTime;
 
-        // Gradually decrease satisfaction
         float decreaseRate = initialSatisfaction / waitingTime;
 
         satisfaction -= decreaseRate * Time.deltaTime;
 
-        satisfaction = Mathf.Clamp(
-            satisfaction,
-            0f,
-            100f
-        );
+        satisfaction = Mathf.Clamp(satisfaction, 0f, 100f);
 
         UpdateSlider();
 
-        // Customer leaves when patience runs out
         if (remainingTime <= 0)
         {
             isWaiting = false;
             satisfaction = 0;
 
             UpdateSlider();
-
             HideCustomerUI();
 
             Debug.Log("Customer patience expired. Order cancelled.");
@@ -124,8 +96,6 @@ public class CustomerSatisfaction : MonoBehaviour
         );
 
         UpdateSlider();
-
-        Debug.Log("Correct order! Satisfaction increased.");
     }
 
     public void ApplyIncorrectOrder()
@@ -137,8 +107,6 @@ public class CustomerSatisfaction : MonoBehaviour
         );
 
         UpdateSlider();
-
-        Debug.Log("Incorrect order! Satisfaction decreased.");
     }
 
     public void CompleteWaiting()
@@ -151,6 +119,18 @@ public class CustomerSatisfaction : MonoBehaviour
         HideCustomerUI();
 
         Debug.Log("Customer order completed.");
+
+        if (customerMovement != null)
+            customerMovement.LeaveAfterOrderComplete();
+    }
+
+    public void ResetSatisfaction()
+    {
+        isWaiting = false;
+        remainingTime = waitingTime;
+        satisfaction = initialSatisfaction;
+
+        UpdateSlider();
     }
 
     void ShowCustomerUI()
