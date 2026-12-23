@@ -30,6 +30,11 @@ public class CookingManager : MonoBehaviour
     public Sprite eggStripsBowl;
     public Sprite completedLaksa;
 
+    [Header("Report Backgrounds")]
+    public Image reportBackgroundImage;
+    public Sprite successBackground;
+    public Sprite failedBackground;
+
     private List<string> selectedIngredients = new List<string>();
     private bool brothReady = false;
     private bool isCooking = false;

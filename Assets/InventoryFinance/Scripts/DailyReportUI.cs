@@ -17,6 +17,12 @@ public class DailyReportUI : MonoBehaviour
     [Header("Day Settings")]
     public int currentDay = 1;
 
+    [Header("Report Backgrounds")]
+    public Image reportBackgroundImage;
+    public Sprite successBackground;
+    public Sprite failedBackground;
+
+
     private bool dayFailed = false;
 
     private void Start()
@@ -48,6 +54,12 @@ public class DailyReportUI : MonoBehaviour
 
         // Business fails only when balance is zero or negative.
         dayFailed = finance.balance <= 0f;
+
+        if (reportBackgroundImage != null)
+        {
+            reportBackgroundImage.sprite =
+                dayFailed ? failedBackground : successBackground;
+        }
 
         if (dayText != null)
         {
