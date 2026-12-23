@@ -3413,75 +3413,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1134648799}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
-=======
---- !u!1 &1135189385
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 3014648976562700825, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
-  m_PrefabInstance: {fileID: 458321045}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1135189387}
-  - component: {fileID: 1135189386}
-  m_Layer: 0
-  m_Name: FinanceManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1135189386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 1097444677099811050, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
-  m_PrefabInstance: {fileID: 458321045}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135189385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0bf8e04551a2504c8ff5a6986ff2874, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FinanceManager
-  laksaPrice: 8
-  tehCPengPrice: 3
-  kekLapisPrice: 12
-  tehCPengUnlockCost: 30
-  stoveUpgradeCost: 50
-  kekLapisUnlockCost: 80
-  tehCPengUnlocked: 0
-  stoveUpgraded: 0
-  kekLapisUnlocked: 0
-  startingBalance: 100
-  balance: 100
-  dailyRevenue: 0
-  dailyTips: 0
-  ingredientCosts: 0
-  equipmentCosts: 0
-  dailyRent: 50
-  dailyProfit: 0
-  dayStartingBalance: 0
-  dayStartingTehUnlocked: 0
-  dayStartingStoveUpgraded: 0
-  dayStartingKekLapisUnlocked: 0
-  dayEnded: 0
---- !u!4 &1135189387
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 6910352464102179245, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
-  m_PrefabInstance: {fileID: 458321045}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135189385}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 208.59999, y: 117.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
->>>>>>> Stashed changes
 --- !u!1 &1288878013
 GameObject:
   m_ObjectHideFlags: 0
@@ -5041,10 +4972,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
   laksaPortions: 0
   portionsPerPack: 5
-<<<<<<< Updated upstream
-=======
-  dayStartingLaksaPortions: 0
->>>>>>> Stashed changes
 --- !u!1 &1977265356
 GameObject:
   m_ObjectHideFlags: 0
