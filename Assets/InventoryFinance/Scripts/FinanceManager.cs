@@ -33,6 +33,12 @@ public class FinanceManager : MonoBehaviour
     public float dailyRent = 50f;
     public float dailyProfit;
 
+    [Header("Retry Day Data")]
+    private float dayStartingBalance;
+    private bool dayStartingTehUnlocked;
+    private bool dayStartingStoveUpgraded;
+    private bool dayStartingKekLapisUnlocked;
+
     private bool dayEnded = false;
 
     private void Awake()
@@ -49,6 +55,7 @@ public class FinanceManager : MonoBehaviour
 
         // Set the starting money.
         balance = startingBalance;
+        SaveDayStart();
 
         Debug.Log("Finance System Started!");
         Debug.Log("Starting Balance: RM" + balance);
@@ -267,6 +274,47 @@ public class FinanceManager : MonoBehaviour
         {
             kekLapisUnlocked = true;
             Debug.Log("Kek Lapis unlocked!");
+        }
+    }
+
+    // Check whether the business has run out of money.
+    public bool IsBusinessBankrupt()
+    {
+        return balance <= 0f;
+    }
+
+    public void SaveDayStart()
+    {
+        dayStartingBalance = balance;
+
+        dayStartingTehUnlocked = tehCPengUnlocked;
+        dayStartingStoveUpgraded = stoveUpgraded;
+        dayStartingKekLapisUnlocked = kekLapisUnlocked;
+
+        Debug.Log("Day starting state saved!");
+    }
+
+    public void RestoreDayStart()
+    {
+        balance = dayStartingBalance;
+
+        tehCPengUnlocked = dayStartingTehUnlocked;
+        stoveUpgraded = dayStartingStoveUpgraded;
+        kekLapisUnlocked = dayStartingKekLapisUnlocked;
+
+        StartNewDay();
+
+        Debug.Log("Day starting state restored!");
+    }
+    public void TestBusinessFailure()
+    {
+        if (IsBusinessBankrupt())
+        {
+            Debug.Log("BUSINESS FAILED: Balance is RM0 or below.");
+        }
+        else
+        {
+            Debug.Log("Business is still operating.");
         }
     }
 }

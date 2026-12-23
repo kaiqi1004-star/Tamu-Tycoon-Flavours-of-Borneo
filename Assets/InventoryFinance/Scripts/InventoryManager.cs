@@ -57,4 +57,18 @@ public class InventoryManager : MonoBehaviour
         UseLaksaIngredients();
     }
 
+    private int dayStartingLaksaPortions;
+
+    public void SaveDayStart()
+    {
+        dayStartingLaksaPortions = laksaPortions;
+    }
+
+    public void RestoreDayStart()
+    {
+        laksaPortions = dayStartingLaksaPortions;
+
+        Debug.Log("Ingredient stock restored!");
+    }
+
 }
