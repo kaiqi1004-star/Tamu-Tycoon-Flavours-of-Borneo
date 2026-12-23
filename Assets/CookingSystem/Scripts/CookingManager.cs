@@ -34,7 +34,7 @@ public class CookingManager : MonoBehaviour
     private bool brothReady = false;
     private bool isCooking = false;
 
-    public bool IsStoveUpgraded = false;
+    private bool IsStoveUpgraded = false;
 
     public float cookingTime = 10f;
 

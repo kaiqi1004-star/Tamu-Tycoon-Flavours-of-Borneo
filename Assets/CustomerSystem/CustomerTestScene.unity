@@ -2846,7 +2846,6 @@ RectTransform:
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
 
-  - {fileID: 1739202478}
   - {fileID: 772204970}
 
 --- !u!1 &1818700259
@@ -3258,5 +3257,4 @@ SceneRoots:
   - {fileID: 1531460432}
   - {fileID: 439064499}
   - {fileID: 1818700262}
-  - {fileID: 1739202478}
   - {fileID: 772204970}

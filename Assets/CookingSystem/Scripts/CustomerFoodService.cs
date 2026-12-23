@@ -8,6 +8,9 @@ public class CustomerFoodService : MonoBehaviour
     public DrinkManager drinkManager;
     public CakeManager cakeManager;
 
+    [Header("Payment")]
+    public CustomerPaymentBridge paymentBridge;
+
     [Header("Customer")]
     public CustomerMovement currentCustomer;
 
@@ -90,7 +93,7 @@ public class CustomerFoodService : MonoBehaviour
 
     private void CheckOrderComplete()
     {
-        if (currentOrder == null)
+        if (currentOrder == null || currentCustomer == null)
             return;
 
         int requiredLaksa = 0;
@@ -108,7 +111,30 @@ public class CustomerFoodService : MonoBehaviour
             drinkServed >= requiredDrinks &&
             cakeServed >= requiredCake)
         {
-            currentCustomer.satisfaction.CompleteWaiting();
+            // Record the completed order payment.
+            if (paymentBridge != null)
+            {
+                paymentBridge.RecordSuccessfulSale(
+                    laksaServed,
+                    drinkServed,
+                    cakeServed,
+                    currentOrder.tipAmount
+                );
+            }
+            else
+            {
+                Debug.LogWarning("CustomerPaymentBridge is not assigned!");
+            }
+
+            // Tell the customer to leave.
+            if (currentCustomer.satisfaction != null)
+            {
+                currentCustomer.satisfaction.CompleteWaiting();
+            }
+            else
+            {
+                currentCustomer.LeaveAfterOrderComplete();
+            }
 
             currentCustomer = null;
             currentOrder = null;
