@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using TMPro;
 public class CustomerUIFollow : MonoBehaviour
 {
     public Transform customer;
@@ -7,6 +7,8 @@ public class CustomerUIFollow : MonoBehaviour
 
     private RectTransform rectTransform;
     private RectTransform parentRect;
+    [Header("Order Details")]
+    public TMP_Text orderText;
     private Canvas canvas;
     private CanvasGroup canvasGroup;
     private Camera mainCamera;
@@ -40,10 +42,7 @@ public class CustomerUIFollow : MonoBehaviour
         Vector2 localPosition;
 
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            parentRect,
-            screenPosition,
-            uiCamera,
-            out localPosition))
+            parentRect, screenPosition, uiCamera, out localPosition))
         {
             rectTransform.anchoredPosition = localPosition;
         }
@@ -51,11 +50,18 @@ public class CustomerUIFollow : MonoBehaviour
 
     public void ShowSlider()
     {
-        canvasGroup.alpha = 1f;
+        if (canvasGroup != null)
+            canvasGroup.alpha = 1f;
     }
 
     public void HideSlider()
     {
-        canvasGroup.alpha = 0f;
+        if (canvasGroup != null)
+            canvasGroup.alpha = 0f;
+    }
+    public void SetOrderDetails(string order)
+    {
+        if (orderText != null)
+            orderText.text = order;
     }
 }

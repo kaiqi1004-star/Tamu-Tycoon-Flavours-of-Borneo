@@ -2,32 +2,60 @@ using UnityEngine;
 
 public class CustomerMovement : MonoBehaviour
 {
+    [Header("Movement")]
     public Transform counterPoint;
     public Transform exitPoint;
+    public Transform spawnPoint;
     public float moveSpeed = 2f;
 
+    [Header("Customer Components")]
     public CustomerSatisfaction satisfaction;
+    public CustomerUIFollow bubbleFollow;
 
     private Animator animator;
+    private CustomerSpawner spawner;
+    private OrderData currentOrder;
+
     private bool hasArrived = false;
     private bool isLeaving = false;
+    private bool isActiveCustomer = false;
 
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
-        animator.SetBool("IsWalking", true);
+    }
+
+    public void StartCustomer(OrderData order, CustomerSpawner customerSpawner)
+    {
+        currentOrder = order;
+        spawner = customerSpawner;
+
+        hasArrived = false;
+        isLeaving = false;
+        isActiveCustomer = true;
+
+        if (spawnPoint != null)
+            transform.position = spawnPoint.position;
+
+        gameObject.SetActive(true);
+
+        if (animator != null)
+            animator.SetBool("IsWalking", true);
     }
 
     void Update()
     {
+        if (!isActiveCustomer)
+            return;
+
         if (isLeaving)
         {
             MoveToPoint(exitPoint);
 
-            if (Mathf.Abs(transform.position.x - exitPoint.position.x) < 0.05f)
+            if (exitPoint != null &&
+                Mathf.Abs(transform.position.x - exitPoint.position.x) < 0.05f)
             {
-                Debug.Log("Customer left. Order cancelled.");
-                gameObject.SetActive(false);
+                FinishCustomer();
             }
 
             return;
@@ -38,16 +66,25 @@ public class CustomerMovement : MonoBehaviour
 
         MoveToPoint(counterPoint);
 
-        if (Mathf.Abs(transform.position.x - counterPoint.position.x) < 0.05f)
+        if (counterPoint != null &&
+            Mathf.Abs(transform.position.x - counterPoint.position.x) < 0.05f)
         {
             hasArrived = true;
 
-            animator.SetBool("IsWalking", false);
+            if (animator != null)
+                animator.SetBool("IsWalking", false);
+
+            if (bubbleFollow != null && currentOrder != null)
+            {
+                bubbleFollow.SetOrderDetails(
+                    currentOrder.GetOrderDescription()
+                );
+
+                bubbleFollow.ShowSlider();
+            }
 
             if (satisfaction != null)
-            {
                 satisfaction.StartWaiting(this);
-            }
         }
     }
 
@@ -69,10 +106,31 @@ public class CustomerMovement : MonoBehaviour
 
     public void LeaveAfterTimeout()
     {
-        if (isLeaving)
+        if (isLeaving || !isActiveCustomer)
             return;
 
         isLeaving = true;
-        animator.SetBool("IsWalking", true);
+
+        if (animator != null)
+            animator.SetBool("IsWalking", true);
+    }
+
+    public void LeaveAfterOrderComplete()
+    {
+        LeaveAfterTimeout();
+    }
+
+    void FinishCustomer()
+    {
+        if (!isActiveCustomer)
+            return;
+
+        isActiveCustomer = false;
+
+        if (bubbleFollow != null)
+            bubbleFollow.HideSlider();
+
+        if (spawner != null)
+            spawner.CustomerFinished(this);
     }
 }
