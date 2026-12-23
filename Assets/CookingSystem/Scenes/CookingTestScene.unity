@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1399dac69284c38499172bd52ee69f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  laksaPortions: 0
+  laksaPortions: 5
   portionsPerPack: 5
 --- !u!114 &95012830
 MonoBehaviour:
@@ -570,6 +570,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 686548102}
+        m_TargetAssemblyTypeName: CustomerFoodService, Assembly-CSharp
+        m_MethodName: ServeDrink
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &278988984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,6 +715,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 671763023}
   m_CullTransparentMesh: 1
+--- !u!1 &686548101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 686548103}
+  - component: {fileID: 686548102}
+  m_Layer: 0
+  m_Name: CustomerFoodService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &686548102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686548101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb7c99dc6c43d68448d95fbf88e5f292, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerFoodService
+  cookingManager: {fileID: 1062020983}
+  drinkManager: {fileID: 244155830}
+  cakeManager: {fileID: 1807493860}
+  currentCustomer: {fileID: 0}
+--- !u!4 &686548103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686548101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 961.33496, y: 372.57446, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &710437008
 GameObject:
   m_ObjectHideFlags: 0
@@ -1120,7 +1180,7 @@ MonoBehaviour:
   completedLaksa: {fileID: 6582437068036650386, guid: dfd5d4773c4271a46ad97cf7e2595785, type: 3}
   IsStoveUpgraded: 0
   cookingTime: 10
-  brothServings: 6
+  brothServings: 2
 --- !u!114 &1087234773 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9165508519250922493, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
@@ -1622,6 +1682,18 @@ MonoBehaviour:
       - m_Target: {fileID: 244155830}
         m_TargetAssemblyTypeName: DrinkManager, Assembly-CSharp
         m_MethodName: ServeDrink1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 686548102}
+        m_TargetAssemblyTypeName: CustomerFoodService, Assembly-CSharp
+        m_MethodName: ServeDrink
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2265,9 +2337,65 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1062020983}
     - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1062020983}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 686548102}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: ServeLaksa
+      objectReference: {fileID: 0}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: CustomerFoodService, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4509174692474057767, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 686548102}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ServeCake
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CustomerFoodService, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4702380582492306651, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7116698014409319923, guid: cb294ff5ad9ae654f820ec0b0a9ede25, type: 3}
       propertyPath: m_Name
       value: KitchenCounter
@@ -2294,3 +2422,4 @@ SceneRoots:
   - {fileID: 1216756958}
   - {fileID: 244155831}
   - {fileID: 95012828}
+  - {fileID: 686548103}
