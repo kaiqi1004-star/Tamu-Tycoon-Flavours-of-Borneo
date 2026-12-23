@@ -2935,7 +2935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22658dc45b1382b4aa796ccfe4adc35c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodMenuManager
-  currentDay: 1
+  currentDay: 4
   availableFoods: []
 --- !u!4 &1818700262
 Transform:
