@@ -5839,8 +5839,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1097444677099811050, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
-      propertyPath: stoveUpgraded
+      propertyPath: currentDay
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1097444677099811050, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
+      propertyPath: stoveUpgraded
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1097444677099811050, guid: a5a72367bf7f81e4f92d31f066958f41, type: 3}
       propertyPath: tehCPengUnlocked

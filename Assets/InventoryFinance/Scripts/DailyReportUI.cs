@@ -21,6 +21,11 @@ public class DailyReportUI : MonoBehaviour
 
     private void Start()
     {
+        if (FinanceManager.Instance != null)
+        {
+            currentDay = FinanceManager.Instance.currentDay;
+        }
+
         if (reportPanel != null)
             reportPanel.SetActive(false);
     }
@@ -30,22 +35,25 @@ public class DailyReportUI : MonoBehaviour
         FinanceManager finance = FinanceManager.Instance;
 
         if (finance == null)
+        {
+            Debug.LogWarning("FinanceManager not found!");
             return;
+        }
+
+        // Keep the displayed day synchronized.
+        currentDay = finance.currentDay;
 
         // Calculate the financial results.
         finance.EndDay();
 
-        // Business fails only when the remaining balance
-        // reaches RM0 or becomes negative.
+        // Business fails only when balance is zero or negative.
         dayFailed = finance.balance <= 0f;
 
-        // Display day number.
         if (dayText != null)
         {
             dayText.text = "DAY " + currentDay;
         }
 
-        // Display financial report.
         if (reportText != null)
         {
             reportText.text =
@@ -67,7 +75,6 @@ public class DailyReportUI : MonoBehaviour
                 finance.dailyProfit.ToString("F2");
         }
 
-        // Display SUCCESS or FAILED.
         if (resultTitleText != null)
         {
             if (dayFailed)
@@ -84,7 +91,6 @@ public class DailyReportUI : MonoBehaviour
             }
         }
 
-        // Show the appropriate button.
         if (nextDayButton != null)
             nextDayButton.gameObject.SetActive(!dayFailed);
 
@@ -97,27 +103,34 @@ public class DailyReportUI : MonoBehaviour
 
     public void CloseReport()
     {
-        // Only successful days can advance.
         if (dayFailed)
+            return;
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (finance == null)
             return;
 
         if (reportPanel != null)
             reportPanel.SetActive(false);
 
-        currentDay++;
+        // Advance to the next day.
+        finance.currentDay++;
+        currentDay = finance.currentDay;
 
-        FinanceManager finance = FinanceManager.Instance;
+        // Reset daily financial records.
+        finance.StartNewDay();
 
-        if(finance != null)
-{
-            finance.StartNewDay();
-            finance.SaveDayStart();
+        // Save the new day's starting financial state.
+        finance.SaveDayStart();
 
-            if (InventoryManager.Instance != null)
-            {
-                InventoryManager.Instance.SaveDayStart();
-            }
+        // Save the new day's starting inventory.
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.SaveDayStart();
         }
+
+        Debug.Log("Starting Day " + currentDay);
     }
 
     public void RetryDay()
@@ -127,17 +140,24 @@ public class DailyReportUI : MonoBehaviour
 
         FinanceManager finance = FinanceManager.Instance;
 
-        if (finance != null)
-            finance.RestoreDayStart();
+        if (finance == null)
+            return;
 
+        // Restore the day's starting financial state.
+        finance.RestoreDayStart();
+
+        // Restore ingredient stock.
         if (InventoryManager.Instance != null)
+        {
             InventoryManager.Instance.RestoreDayStart();
+        }
 
+        currentDay = finance.currentDay;
         dayFailed = false;
 
         if (reportPanel != null)
             reportPanel.SetActive(false);
 
-        Debug.Log("Day restarted successfully!");
+        Debug.Log("Day " + currentDay + " restarted!");
     }
 }

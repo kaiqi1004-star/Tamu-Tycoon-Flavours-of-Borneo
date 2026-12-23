@@ -39,6 +39,10 @@ public class FinanceManager : MonoBehaviour
     private bool dayStartingStoveUpgraded;
     private bool dayStartingKekLapisUnlocked;
 
+    [Header("Progression")]
+    public int currentDay = 1;
+
+
     private bool dayEnded = false;
 
     private void Awake()

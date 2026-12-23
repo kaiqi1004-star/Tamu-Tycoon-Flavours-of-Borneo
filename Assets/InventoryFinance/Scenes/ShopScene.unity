@@ -464,7 +464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9607843, g: 0.8862745, b: 0.74509805, a: 0.392}
+  m_Color: {r: 1, g: 0.9764706, b: 0.92941177, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1299,7 +1299,7 @@ GameObject:
   - component: {fileID: 468340680}
   - component: {fileID: 468340679}
   m_Layer: 5
-  m_Name: PriceText
+  m_Name: Kek lapis PriceText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1590,6 +1590,8 @@ MonoBehaviour:
   balanceText: {fileID: 1050379336}
   ingredientCostsText: {fileID: 1119913537}
   stockText: {fileID: 335959569}
+  kekLapisPriceText: {fileID: 468340679}
+  stovePriceText: {fileID: 563576089}
   buyTehButton: {fileID: 850897397}
   upgradeStoveButton: {fileID: 1749717952}
   buyKekLapisButton: {fileID: 1323880806}
@@ -1638,7 +1640,7 @@ GameObject:
   - component: {fileID: 563576090}
   - component: {fileID: 563576089}
   m_Layer: 5
-  m_Name: PriceText
+  m_Name: Stove PriceText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4412,7 +4414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.9764706, b: 0.92941177, a: 0.392}
+  m_Color: {r: 1, g: 0.9490196, b: 0.8392157, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4490,7 +4492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9607843, g: 0.8862745, b: 0.74509805, a: 0.392}
+  m_Color: {r: 1, g: 0.9764706, b: 0.92941177, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5260,7 +5262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9607843, g: 0.8862745, b: 0.74509805, a: 0.392}
+  m_Color: {r: 1, g: 0.9764706, b: 0.92941177, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5628,7 +5630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9607843, g: 0.8862745, b: 0.74509805, a: 0.392}
+  m_Color: {r: 1, g: 0.9764706, b: 0.92941177, a: 0.392}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

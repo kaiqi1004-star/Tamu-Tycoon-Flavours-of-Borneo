@@ -8,6 +8,8 @@ public class ShopManager : MonoBehaviour
     public TMP_Text balanceText;
     public TMP_Text ingredientCostsText;
     public TMP_Text stockText;
+    public TMP_Text kekLapisPriceText;
+    public TMP_Text stovePriceText;
 
     [Header("Purchase Buttons")]
     public Button buyTehButton;
@@ -39,7 +41,26 @@ public class ShopManager : MonoBehaviour
         if (finance == null)
             return;
 
-        // Update current balance.
+        if (kekLapisPriceText != null)
+        {
+            kekLapisPriceText.text = finance.kekLapisUnlocked
+                ? "OWNED"
+                : finance.currentDay < 4
+                    ? "Complete Day 3 to unlock"
+                    : "UNLOCK: RM80";
+        }
+
+        if (stovePriceText != null)
+        {
+            stovePriceText.text = finance.stoveUpgraded
+                ? "OWNED"
+                : finance.currentDay < 3
+                    ? "Complete Day 2 to unlock"
+                    : "UPGRADE: RM50";
+        }
+
+
+        // Update the balance.
         if (balanceText != null)
         {
             balanceText.text =
@@ -47,7 +68,7 @@ public class ShopManager : MonoBehaviour
                 finance.balance.ToString("F2");
         }
 
-        // Update accumulated ingredient spending.
+        // Update ingredient spending.
         if (ingredientCostsText != null)
         {
             ingredientCostsText.text =
@@ -55,7 +76,9 @@ public class ShopManager : MonoBehaviour
                 finance.ingredientCosts.ToString("F2");
         }
 
-        if (stockText != null && InventoryManager.Instance != null)
+        // Update Laksa stock.
+        if (stockText != null &&
+            InventoryManager.Instance != null)
         {
             stockText.text =
                 "Laksa Stock: " +
@@ -63,27 +86,19 @@ public class ShopManager : MonoBehaviour
                 " portions";
         }
 
-        // Disable items that have already been purchased.
+        // Disable purchased items.
         if (buyTehButton != null)
-        {
             buyTehButton.interactable =
                 !finance.tehCPengUnlocked;
-        }
 
         if (upgradeStoveButton != null)
-        {
             upgradeStoveButton.interactable =
                 !finance.stoveUpgraded;
-        }
 
         if (buyKekLapisButton != null)
-        {
             buyKekLapisButton.interactable =
                 !finance.kekLapisUnlocked;
-        }
     }
-
-
 
     public void BuyTehCPeng()
     {
@@ -125,6 +140,12 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
+        if (finance.currentDay < 3)
+        {
+            ShowMessage("Complete Day 2 to unlock Stove Upgrade!");
+            return;
+        }
+
         if (finance.stoveUpgraded)
         {
             ShowMessage("Stove already upgraded!");
@@ -152,6 +173,15 @@ public class ShopManager : MonoBehaviour
         if (finance == null)
         {
             ShowMessage("Finance system unavailable!");
+            return;
+        }
+
+        // Kek Lapis becomes purchasable after Day 3.
+        if (finance.currentDay < 4)
+        {
+            ShowMessage(
+                "Complete Day 3 to unlock Kek Lapis!"
+            );
             return;
         }
 
@@ -207,9 +237,7 @@ public class ShopManager : MonoBehaviour
     private void ShowMessage(string message)
     {
         if (statusText != null)
-        {
             statusText.text = message;
-        }
 
         Debug.Log(message);
     }
