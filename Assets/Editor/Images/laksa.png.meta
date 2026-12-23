@@ -1,7 +1,13 @@
 fileFormatVersion: 2
-guid: 8275a772028780945b77b527224714c5
+guid: 4c3bcb988cafe664680e98b63355aea6
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 5981138425461184445
+    second: laksa_0
+  - first:
+      213: -5143889284643877280
+    second: laksa_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -39,7 +45,7 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 0
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -108,7 +114,51 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: laksa_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 199
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db79d0265b5410350800000000000000
+      internalID: 5981138425461184445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: laksa_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 17
+        width: 1227
+        height: 1007
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e0dd8f2fb3d98b0800000000000000
+      internalID: -5143889284643877280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -122,7 +172,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      laksa_0: 5981138425461184445
+      laksa_1: -5143889284643877280
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
