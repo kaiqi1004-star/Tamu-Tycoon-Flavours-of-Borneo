@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class ShopCategoryManager : MonoBehaviour
 {
+    [Header("Category Panels")]
     public GameObject foodPanel;
     public GameObject ingredientsPanel;
     public GameObject equipmentPanel;
@@ -13,31 +14,31 @@ public class ShopCategoryManager : MonoBehaviour
 
     public void ShowFood()
     {
-        SetPanels(true, false, false);
+        Debug.Log("FOOD CATEGORY CLICKED");
+        ShowCategory(0);
     }
 
     public void ShowIngredients()
     {
-        SetPanels(false, true, false);
+        Debug.Log("INGREDIENTS CATEGORY CLICKED");
+        ShowCategory(1);
     }
 
     public void ShowEquipment()
     {
-        SetPanels(false, false, true);
+        Debug.Log("EQUIPMENT CATEGORY CLICKED");
+        ShowCategory(2);
     }
 
-    private void SetPanels(
-        bool food,
-        bool ingredients,
-        bool equipment)
+    private void ShowCategory(int category)
     {
         if (foodPanel != null)
-            foodPanel.SetActive(food);
+            foodPanel.SetActive(category == 0);
 
         if (ingredientsPanel != null)
-            ingredientsPanel.SetActive(ingredients);
+            ingredientsPanel.SetActive(category == 1);
 
         if (equipmentPanel != null)
-            equipmentPanel.SetActive(equipment);
+            equipmentPanel.SetActive(category == 2);
     }
 }

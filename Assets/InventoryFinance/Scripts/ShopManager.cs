@@ -41,26 +41,7 @@ public class ShopManager : MonoBehaviour
         if (finance == null)
             return;
 
-        if (kekLapisPriceText != null)
-        {
-            kekLapisPriceText.text = finance.kekLapisUnlocked
-                ? "OWNED"
-                : finance.currentDay < 4
-                    ? "Complete Day 3 to unlock"
-                    : "UNLOCK: RM80";
-        }
-
-        if (stovePriceText != null)
-        {
-            stovePriceText.text = finance.stoveUpgraded
-                ? "OWNED"
-                : finance.currentDay < 3
-                    ? "Complete Day 2 to unlock"
-                    : "UPGRADE: RM50";
-        }
-
-
-        // Update the balance.
+        // Update balance.
         if (balanceText != null)
         {
             balanceText.text =
@@ -84,6 +65,26 @@ public class ShopManager : MonoBehaviour
                 "Laksa Stock: " +
                 InventoryManager.Instance.laksaPortions +
                 " portions";
+        }
+
+        // Update Kek Lapis label.
+        if (kekLapisPriceText != null)
+        {
+            kekLapisPriceText.text = finance.kekLapisUnlocked
+                ? "OWNED"
+                : finance.currentDay < 4
+                    ? "Complete Day 3 to unlock"
+                    : "UNLOCK: RM80";
+        }
+
+        // Update Stove label.
+        if (stovePriceText != null)
+        {
+            stovePriceText.text = finance.stoveUpgraded
+                ? "OWNED"
+                : finance.currentDay < 3
+                    ? "Complete Day 2 to unlock"
+                    : "UPGRADE: RM50";
         }
 
         // Disable purchased items.
@@ -176,12 +177,9 @@ public class ShopManager : MonoBehaviour
             return;
         }
 
-        // Kek Lapis becomes purchasable after Day 3.
         if (finance.currentDay < 4)
         {
-            ShowMessage(
-                "Complete Day 3 to unlock Kek Lapis!"
-            );
+            ShowMessage("Complete Day 3 to unlock Kek Lapis!");
             return;
         }
 
