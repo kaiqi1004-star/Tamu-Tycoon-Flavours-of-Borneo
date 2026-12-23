@@ -12,4 +12,11 @@ public class SceneNavigation : MonoBehaviour
     {
         SceneManager.LoadScene("FinanceTestScene");
     }
+
+    public void OpenCooking()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            "CookingTestScene"
+        );
+    }
 }

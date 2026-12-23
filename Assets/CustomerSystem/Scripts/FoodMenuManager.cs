@@ -21,11 +21,21 @@ public class FoodMenuManager : MonoBehaviour
         if (currentDay >= 1)
             availableFoods.Add("Laksa Sarawak");
 
-        if (currentDay >= 2)
-            availableFoods.Add("Teh C Peng Special");
+        FinanceManager finance = FinanceManager.Instance;
 
-        if (currentDay >= 4)
+        if (currentDay >= 2 &&
+            finance != null &&
+            finance.tehCPengUnlocked)
+        {
+            availableFoods.Add("Teh C Peng Special");
+        }
+
+        if (currentDay >= 4 &&
+            finance != null &&
+            finance.kekLapisUnlocked)
+        {
             availableFoods.Add("Kek Lapis");
+        }
 
         Debug.Log("Day " + currentDay + " Menu Updated");
 

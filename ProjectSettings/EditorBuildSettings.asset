@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/InventoryFinance/Scenes/ShopScene.unity
     guid: f303e3c830f8abf4eb79cc21ec8f4bb6
+  - enabled: 1
+    path: Assets/CookingSystem/Scenes/CookingTestScene.unity
+    guid: e7e9677c69cfc304d86d4b3cf6991158
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
