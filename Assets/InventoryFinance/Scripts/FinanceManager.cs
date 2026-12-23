@@ -269,4 +269,22 @@ public class FinanceManager : MonoBehaviour
             Debug.Log("Kek Lapis unlocked!");
         }
     }
+
+    // Check whether the business has run out of money.
+    public bool IsBusinessBankrupt()
+    {
+        return balance <= 0f;
+    }
+
+    public void TestBusinessFailure()
+    {
+        if (IsBusinessBankrupt())
+        {
+            Debug.Log("BUSINESS FAILED: Balance is RM0 or below.");
+        }
+        else
+        {
+            Debug.Log("Business is still operating.");
+        }
+    }
 }
