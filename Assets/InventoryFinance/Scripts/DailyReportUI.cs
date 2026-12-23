@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class DailyReportUI : MonoBehaviour
@@ -7,9 +8,16 @@ public class DailyReportUI : MonoBehaviour
     public GameObject reportPanel;
     public TMP_Text dayText;
     public TMP_Text reportText;
+    public TMP_Text resultTitleText;
+
+    [Header("Result Buttons")]
+    public Button nextDayButton;
+    public Button retryDayButton;
 
     [Header("Day Settings")]
     public int currentDay = 1;
+
+    private bool dayFailed = false;
 
     private void Start()
     {
@@ -24,21 +32,64 @@ public class DailyReportUI : MonoBehaviour
         if (finance == null)
             return;
 
+        // Calculate the financial results.
         finance.EndDay();
 
-        if (dayText != null)
-            dayText.text = "DAY " + currentDay;
+        // Business fails only when the remaining balance
+        // reaches RM0 or becomes negative.
+        dayFailed = finance.balance <= 0f;
 
+        // Display day number.
+        if (dayText != null)
+        {
+            dayText.text = "DAY " + currentDay;
+        }
+
+        // Display financial report.
         if (reportText != null)
         {
             reportText.text =
-                "Revenue: RM" + finance.dailyRevenue.ToString("F2") + "\n\n" +
-                "Tips: RM" + finance.dailyTips.ToString("F2") + "\n\n" +
-                "Ingredient Cost: RM" + finance.ingredientCosts.ToString("F2") + "\n\n" +
-                "Shop Rent: RM" + finance.dailyRent.ToString("F2") + "\n\n" +
+                "Revenue: RM" +
+                finance.dailyRevenue.ToString("F2") + "\n\n" +
+
+                "Tips: RM" +
+                finance.dailyTips.ToString("F2") + "\n\n" +
+
+                "Ingredient Cost: RM" +
+                finance.ingredientCosts.ToString("F2") + "\n\n" +
+
+                "Shop Rent: RM" +
+                finance.dailyRent.ToString("F2") + "\n\n" +
+
                 "----------------------------\n\n" +
-                "Total Profit: RM" + finance.dailyProfit.ToString("F2");
+
+                "Total Profit: RM" +
+                finance.dailyProfit.ToString("F2");
         }
+
+        // Display SUCCESS or FAILED.
+        if (resultTitleText != null)
+        {
+            if (dayFailed)
+            {
+                resultTitleText.text = "BUSINESS FAILED";
+                resultTitleText.color =
+                    new Color32(184, 74, 58, 255);
+            }
+            else
+            {
+                resultTitleText.text = "BUSINESS SUCCESSFUL";
+                resultTitleText.color =
+                    new Color32(57, 118, 74, 255);
+            }
+        }
+
+        // Show the appropriate button.
+        if (nextDayButton != null)
+            nextDayButton.gameObject.SetActive(!dayFailed);
+
+        if (retryDayButton != null)
+            retryDayButton.gameObject.SetActive(dayFailed);
 
         if (reportPanel != null)
             reportPanel.SetActive(true);
@@ -46,6 +97,10 @@ public class DailyReportUI : MonoBehaviour
 
     public void CloseReport()
     {
+        // Only successful days can advance.
+        if (dayFailed)
+            return;
+
         if (reportPanel != null)
             reportPanel.SetActive(false);
 
@@ -55,5 +110,12 @@ public class DailyReportUI : MonoBehaviour
 
         if (finance != null)
             finance.StartNewDay();
+    }
+
+    public void RetryDay()
+    {
+        Debug.Log(
+            "Retry Day requested. Member 5 will connect reset logic."
+        );
     }
 }
