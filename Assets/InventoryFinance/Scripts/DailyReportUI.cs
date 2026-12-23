@@ -108,14 +108,36 @@ public class DailyReportUI : MonoBehaviour
 
         FinanceManager finance = FinanceManager.Instance;
 
-        if (finance != null)
+        if(finance != null)
+{
             finance.StartNewDay();
+            finance.SaveDayStart();
+
+            if (InventoryManager.Instance != null)
+            {
+                InventoryManager.Instance.SaveDayStart();
+            }
+        }
     }
 
     public void RetryDay()
     {
-        Debug.Log(
-            "Retry Day requested. Member 5 will connect reset logic."
-        );
+        if (!dayFailed)
+            return;
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (finance != null)
+            finance.RestoreDayStart();
+
+        if (InventoryManager.Instance != null)
+            InventoryManager.Instance.RestoreDayStart();
+
+        dayFailed = false;
+
+        if (reportPanel != null)
+            reportPanel.SetActive(false);
+
+        Debug.Log("Day restarted successfully!");
     }
 }
