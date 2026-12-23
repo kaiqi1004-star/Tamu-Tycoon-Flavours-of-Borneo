@@ -139,6 +139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3665510398698321262}
   - component: {fileID: 1189587676903413069}
+  - component: {fileID: 4353115711720361335}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -177,7 +178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   BGMSource: {fileID: 1170193815144965020}
   SFXSource: {fileID: 1339339748031075850}
-  BackgroundMusic: {fileID: 8300000, guid: 1152123abc0d98c48bfb545c9320e2f8, type: 3}
+  BackgroundMusic: {fileID: 8300000, guid: d556ad0578673ca45a0ed5fb5b5a1514, type: 3}
   ButtonClick: {fileID: 8300000, guid: ff8876c505d8edc42a41bffdb37ef9ba, type: 3}
   Cooking: {fileID: 0}
   CookingComplete: {fileID: 0}
@@ -189,6 +190,18 @@ MonoBehaviour:
   Failure: {fileID: 0}
   IsMusicEnabled: 1
   IsSoundEnabled: 1
+--- !u!114 &4353115711720361335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7133738312207010774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf2f91c6d330ffe48aaade20b9d701e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoButtonSound
 --- !u!1 &8660145622286531611
 GameObject:
   m_ObjectHideFlags: 0

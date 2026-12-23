@@ -1,7 +1,58 @@
 fileFormatVersion: 2
-guid: 9f60e42d4481fff4085031be4a9f595d
+guid: 0a802e6ae959b4c4c963d60839aeca4c
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 7196716743526340520
+    second: kek lapis_0
+  - first:
+      213: 8865217435678237824
+    second: kek lapis_1
+  - first:
+      213: 865153294184603568
+    second: kek lapis_2
+  - first:
+      213: 3392427599239698866
+    second: kek lapis_3
+  - first:
+      213: -3713327406627714833
+    second: kek lapis_4
+  - first:
+      213: -5603215410654703273
+    second: kek lapis_5
+  - first:
+      213: 6022414047574635519
+    second: kek lapis_6
+  - first:
+      213: 3771896897364128400
+    second: kek lapis_7
+  - first:
+      213: 8631251669912112541
+    second: kek lapis_8
+  - first:
+      213: 4460385808218755813
+    second: kek lapis_9
+  - first:
+      213: -6150024404497190455
+    second: kek lapis_10
+  - first:
+      213: -8094376270416026618
+    second: kek lapis_11
+  - first:
+      213: -577190590864544143
+    second: kek lapis_12
+  - first:
+      213: 1956252338068914312
+    second: kek lapis_13
+  - first:
+      213: -8072227323585941549
+    second: kek lapis_14
+  - first:
+      213: 2553167466383892151
+    second: kek lapis_15
+  - first:
+      213: 6234971393339852292
+    second: kek lapis_16
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -39,11 +90,11 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 0
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -108,12 +159,386 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: kek lapis_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1416
+        height: 1049
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a75ef69fbfdfd360800000000000000
+      internalID: 7196716743526340520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_1
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 1046
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084633ea944970b70800000000000000
+      internalID: 8865217435678237824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_2
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 1047
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfd1285654a10c00800000000000000
+      internalID: 865153294184603568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_3
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1057
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9d9ea7de2541f20800000000000000
+      internalID: 3392427599239698866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_4
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 1017
+        width: 36
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe88b31d56c977cc0800000000000000
+      internalID: -3713327406627714833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_5
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 1027
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7519ee765416d32b0800000000000000
+      internalID: -5603215410654703273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_6
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1012
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3320c0ba9e39350800000000000000
+      internalID: 6022414047574635519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_7
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 1012
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09279c86e38785430800000000000000
+      internalID: 3771896897364128400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_8
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1007
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9dcb18d9ad58c770800000000000000
+      internalID: 8631251669912112541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_9
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1010
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e2921ca24976ed30800000000000000
+      internalID: 4460385808218755813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_10
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1003
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c136f96369b6aaa0800000000000000
+      internalID: -6150024404497190455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_11
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 993
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604608bfaaffaaf80800000000000000
+      internalID: -8094376270416026618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_12
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 1001
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e22d737386df7f0800000000000000
+      internalID: -577190590864544143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_13
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 869
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88000a50321062b10800000000000000
+      internalID: 1956252338068914312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_14
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 854
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df25778400b9ff80800000000000000
+      internalID: -8072227323585941549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_15
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 750
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be55ed884cae6320800000000000000
+      internalID: 2553167466383892151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: kek lapis_16
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 728
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4068ebca271178650800000000000000
+      internalID: 6234971393339852292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -122,7 +547,24 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      kek lapis_0: 7196716743526340520
+      kek lapis_1: 8865217435678237824
+      kek lapis_10: -6150024404497190455
+      kek lapis_11: -8094376270416026618
+      kek lapis_12: -577190590864544143
+      kek lapis_13: 1956252338068914312
+      kek lapis_14: -8072227323585941549
+      kek lapis_15: 2553167466383892151
+      kek lapis_16: 6234971393339852292
+      kek lapis_2: 865153294184603568
+      kek lapis_3: 3392427599239698866
+      kek lapis_4: -3713327406627714833
+      kek lapis_5: -5603215410654703273
+      kek lapis_6: 6022414047574635519
+      kek lapis_7: 3771896897364128400
+      kek lapis_8: 8631251669912112541
+      kek lapis_9: 4460385808218755813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
