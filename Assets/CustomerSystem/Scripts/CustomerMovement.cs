@@ -16,6 +16,8 @@ public class CustomerMovement : MonoBehaviour
     private CustomerSpawner spawner;
     private OrderData currentOrder;
 
+    public OrderData CurrentOrder => currentOrder;
+
     private bool hasArrived = false;
     private bool isLeaving = false;
     private bool isActiveCustomer = false;
@@ -70,6 +72,14 @@ public class CustomerMovement : MonoBehaviour
             Mathf.Abs(transform.position.x - counterPoint.position.x) < 0.05f)
         {
             hasArrived = true;
+
+            CustomerFoodService foodService =
+                FindAnyObjectByType<CustomerFoodService>();
+
+            if (foodService != null)
+            {
+                foodService.SetCustomer(this);
+            }
 
             if (animator != null)
                 animator.SetBool("IsWalking", false);
