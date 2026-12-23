@@ -429,6 +429,7 @@ RectTransform:
   - {fileID: 2092793667}
   - {fileID: 1364828005}
   - {fileID: 799286690}
+  - {fileID: 196129501}
   m_Father: {fileID: 1664876547}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -474,6 +475,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 133431752}
   m_CullTransparentMesh: 1
+--- !u!4 &196129501 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 368936441768128213, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
+  m_PrefabInstance: {fileID: 711280011}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &238694849
 GameObject:
   m_ObjectHideFlags: 0
@@ -1315,7 +1321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 368936441768128213, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -832.98
+      value: -2252
       objectReference: {fileID: 0}
     - target: {fileID: 368936441768128213, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1361,13 +1367,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hisa Bali
       objectReference: {fileID: 0}
+    - target: {fileID: 8049565530013487750, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8049565530013487750, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1576228366}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0e145b975c3dd9743b0ac2dd0bcc24bf, type: 3}
 --- !u!1 &772204968
 GameObject:
@@ -2646,7 +2653,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7329408164924908121, guid: a726ab2e2e119e74787eb1cca2925f6a, type: 3}
   m_PrefabInstance: {fileID: 5273460721384803694}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1576228366 stripped
+--- !u!114 &1576228367 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4589989200137824222, guid: a726ab2e2e119e74787eb1cca2925f6a, type: 3}
   m_PrefabInstance: {fileID: 5273460721384803694}
@@ -2914,7 +2921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSpawner
   customers:
-  - {fileID: 1576228366}
+  - {fileID: 1576228367}
   - {fileID: 614419941}
   orderManager: {fileID: 1818700260}
   spawnInterval: 2
@@ -2932,7 +2939,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSetupManager
   customerSetups:
-  - customer: {fileID: 1576228366}
+  - customer: {fileID: 0}
     counterPoint: {fileID: 2125677820}
     exitPoint: {fileID: 2092793667}
     spawnPoint: {fileID: 1364828005}
