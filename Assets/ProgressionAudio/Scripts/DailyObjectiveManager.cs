@@ -16,6 +16,7 @@ public class DailyObjectiveManager : MonoBehaviour
 
     private void Start()
     {
+        DayManager.SyncDayFromFinance();
         PrepareObjective();
     }
 

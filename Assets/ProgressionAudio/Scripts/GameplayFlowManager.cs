@@ -1,0 +1,115 @@
+
+using UnityEngine;
+
+public class GameplayFlowManager : MonoBehaviour
+{
+    [Header("Progression System")]
+    public DayManager DayManager;
+    public BusinessTimer BusinessTimer;
+
+    [Header("Customer System")]
+    public CustomerSpawner CustomerSpawner;
+    public CustomerOrder CustomerOrder;
+    public FoodMenuManager FoodMenuManager;
+
+    [Header("Notification System")]
+    public NotificationManager NotificationManager;
+
+    [Header("Daily Report System")]
+    public DailyReportUI DailyReportUI;
+
+    private bool businessStarted = false;
+    private bool businessEnded = false;
+
+    public void BeginBusiness()
+    {
+        if (businessStarted || businessEnded)
+            return;
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (finance == null)
+        {
+            Debug.LogError("FinanceManager is missing!");
+            return;
+        }
+
+        if (DayManager == null ||
+            BusinessTimer == null ||
+            CustomerSpawner == null ||
+            CustomerOrder == null ||
+            FoodMenuManager == null ||
+            NotificationManager == null)
+        {
+            Debug.LogError("GameplayFlowManager references are missing!");
+            return;
+        }
+        DayManager.SyncDayFromFinance();
+
+        int day = DayManager.CurrentDay;
+
+        finance.currentDay = day;
+
+        FoodMenuManager.SetDay(day);
+
+        CustomerOrder.SetupDay(day);
+
+        BusinessTimer.PrepareTimer();
+
+        finance.SaveDayStart();
+
+        NotificationManager.CloseNotification();
+
+        BusinessTimer.StartBusiness();
+
+        CustomerSpawner.StartDay();
+
+        businessStarted = true;
+        businessEnded = false;
+
+        Debug.Log("Day " + day + " business started!");
+    }
+
+    private void Update()
+    {
+        if (businessStarted &&
+            !businessEnded &&
+            !BusinessTimer.IsBusinessOpen)
+        {
+            FinishBusiness();
+        }
+    }
+
+    public void FinishBusiness()
+    {
+        if (!businessStarted || businessEnded)
+            return;
+
+        businessEnded = true;
+
+        if (BusinessTimer.IsBusinessOpen)
+        {
+            BusinessTimer.EndBusiness();
+        }
+
+        CustomerSpawner.StopDay();
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        if (DailyReportUI != null)
+        {
+            DailyReportUI.ShowReport();
+        }
+        else
+        {
+            if (finance != null)
+            {
+                finance.EndDay();
+            }
+
+            Debug.LogWarning("DailyReportUI is not assigned!");
+        }
+
+        Debug.Log("Business completed!");
+    }
+}

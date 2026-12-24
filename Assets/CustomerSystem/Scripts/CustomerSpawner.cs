@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
@@ -13,6 +14,7 @@ public class CustomerSpawner : MonoBehaviour
     [Header("Settings")]
     public float spawnInterval = 2f;
     public int maxActiveCustomers = 2;
+    public bool autoStartDay = true;
 
     private List<CustomerMovement> availableCustomers =
         new List<CustomerMovement>();
@@ -30,7 +32,8 @@ public class CustomerSpawner : MonoBehaviour
                 availableCustomers.Add(customer);
             }
         }
-        if (orderManager != null)
+
+        if (autoStartDay && orderManager != null)
         {
             orderManager.SetupDay(
                 orderManager.foodMenuManager.currentDay
@@ -48,9 +51,37 @@ public class CustomerSpawner : MonoBehaviour
             return;
         }
 
+        if (isDayRunning)
+            return;
+
         isDayRunning = true;
         StartCoroutine(SpawnInitialCustomers());
     }
+
+
+    public void StopDay()
+    {
+        isDayRunning = false;
+
+        StopAllCoroutines();
+        CancelInvoke();
+
+        availableCustomers.Clear();
+
+        foreach (CustomerMovement customer in customers)
+        {
+            if (customer != null)
+            {
+                customer.ForceStopCustomer();
+                availableCustomers.Add(customer);
+            }
+        }
+
+        activeCustomers = 0;
+
+        Debug.Log("Customer spawning stopped.");
+    }
+
 
     IEnumerator SpawnInitialCustomers()
     {
@@ -97,7 +128,10 @@ public class CustomerSpawner : MonoBehaviour
 
     public void CustomerFinished(CustomerMovement customer)
     {
-        if (customer == null)
+        if (customer == null || !isDayRunning)
+            return;
+
+        if (availableCustomers.Contains(customer))
             return;
 
         customer.gameObject.SetActive(false);

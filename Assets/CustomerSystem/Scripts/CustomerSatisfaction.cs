@@ -133,6 +133,15 @@ public class CustomerSatisfaction : MonoBehaviour
         UpdateSlider();
     }
 
+    public void StopWaiting()
+    {
+        ResetSatisfaction();
+
+        HideCustomerUI();
+
+        customerMovement = null;
+    }
+
     void ShowCustomerUI()
     {
         if (uiFollow != null)

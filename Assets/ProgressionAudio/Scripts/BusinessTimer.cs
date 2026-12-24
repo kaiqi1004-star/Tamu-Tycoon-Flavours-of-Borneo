@@ -14,6 +14,7 @@ public class BusinessTimer : MonoBehaviour
 
     private void Start()
     {
+        DayManager.SyncDayFromFinance();
         PrepareTimer();
     }
 

@@ -12,6 +12,7 @@ public class UnlockManager : MonoBehaviour
 
     private void Start()
     {
+        DayManager.SyncDayFromFinance();
         UpdateUnlockEligibility();
     }
 

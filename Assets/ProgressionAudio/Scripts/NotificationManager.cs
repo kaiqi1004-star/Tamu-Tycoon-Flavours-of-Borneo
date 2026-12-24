@@ -13,6 +13,7 @@ public class NotificationManager : MonoBehaviour
 
     private void Start()
     {
+        DayManager.SyncDayFromFinance();
         ShowDayNotification();
     }
 

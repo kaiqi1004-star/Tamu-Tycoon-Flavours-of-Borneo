@@ -143,4 +143,27 @@ public class CustomerMovement : MonoBehaviour
         if (spawner != null)
             spawner.CustomerFinished(this);
     }
+
+    public void ForceStopCustomer()
+    {
+        isActiveCustomer = false;
+        hasArrived = false;
+        isLeaving = false;
+
+        if (satisfaction != null)
+            satisfaction.StopWaiting();
+
+        if (bubbleFollow != null)
+            bubbleFollow.HideSlider();
+
+        if (animator != null)
+            animator.SetBool("IsWalking", false);
+
+        currentOrder = null;
+        spawner = null;
+
+        gameObject.SetActive(false);
+    }
+
 }
+
