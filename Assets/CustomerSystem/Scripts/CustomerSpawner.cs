@@ -21,6 +21,12 @@ public class CustomerSpawner : MonoBehaviour
 
     private int activeCustomers = 0;
     private bool isDayRunning = false;
+    public bool AllCustomersFinished =>
+    orderManager != null &&
+    orderManager.TotalOrders > 0 &&
+    orderManager.RemainingOrders == 0 &&
+    activeCustomers == 0 &&
+    !isDayRunning;
 
     void Start()
     {
@@ -147,6 +153,32 @@ public class CustomerSpawner : MonoBehaviour
         {
             isDayRunning = false;
             Debug.Log("All customers have finished for today!");
+        }
+    }
+    public int TotalCustomers
+    {
+        get
+        {
+            return orderManager != null
+                ? orderManager.TotalOrders
+                : 0;
+        }
+    }
+
+    public int FinishedCustomers
+    {
+        get
+        {
+            if (orderManager == null)
+                return 0;
+
+            return Mathf.Clamp(
+                orderManager.TotalOrders
+                - orderManager.RemainingOrders
+                - activeCustomers,
+                0,
+                orderManager.TotalOrders
+            );
         }
     }
 }

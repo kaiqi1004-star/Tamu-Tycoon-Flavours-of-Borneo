@@ -75,7 +75,7 @@ public class BusinessTimer : MonoBehaviour
         if (TimerText != null)
         {
             TimerText.text =
-                $"{minutes:00}:{seconds:00}";
+    $"Time\n{minutes:00}:{seconds:00}";
         }
     }
 }

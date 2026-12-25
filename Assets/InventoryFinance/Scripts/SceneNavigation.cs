@@ -15,8 +15,11 @@ public class SceneNavigation : MonoBehaviour
 
     public void OpenCooking()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(
-            "CookingTestScene"
-        );
+        SceneManager.LoadScene("CookingTestScene");
+    }
+
+    public void OpenFoodStall()
+    {
+        SceneManager.LoadScene("FoodStallScene");
     }
 }

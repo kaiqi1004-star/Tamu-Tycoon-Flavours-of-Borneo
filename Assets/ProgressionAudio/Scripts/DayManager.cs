@@ -57,7 +57,7 @@ public class DayManager : MonoBehaviour
     {
         if (DayText != null)
         {
-            DayText.text = "Day " + CurrentDay;
+            DayText.text = "Day\n" + CurrentDay;
         }
     }
 }

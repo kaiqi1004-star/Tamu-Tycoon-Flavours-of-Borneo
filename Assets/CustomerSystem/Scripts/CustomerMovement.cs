@@ -17,6 +17,8 @@ public class CustomerMovement : MonoBehaviour
     private OrderData currentOrder;
 
     public OrderData CurrentOrder => currentOrder;
+    public bool IsWaitingForFood =>
+    isActiveCustomer && hasArrived && !isLeaving;
 
     private bool hasArrived = false;
     private bool isLeaving = false;
@@ -73,13 +75,6 @@ public class CustomerMovement : MonoBehaviour
         {
             hasArrived = true;
 
-            CustomerFoodService foodService =
-                FindAnyObjectByType<CustomerFoodService>();
-
-            if (foodService != null)
-            {
-                foodService.SetCustomer(this);
-            }
 
             if (animator != null)
                 animator.SetBool("IsWalking", false);
@@ -88,6 +83,32 @@ public class CustomerMovement : MonoBehaviour
             {
                 bubbleFollow.SetOrderDetails(
                     currentOrder.GetOrderDescription()
+                );
+
+                int laksaCount = 0;
+                int tehCount = 0;
+                int kekCount = 0;
+
+                foreach (string food in currentOrder.foodItems)
+                {
+                    if (food == "Laksa Sarawak")
+                        laksaCount++;
+
+                    else if (food == "Teh C Peng Special")
+                        tehCount++;
+
+                    else if (food == "Kek Lapis")
+                        kekCount++;
+                }
+
+                bubbleFollow.UpdateFoodItems(
+    laksaCount,
+    tehCount,
+    kekCount
+);
+
+                bubbleFollow.SetSpecialCustomer(
+                    currentOrder.isSpecialCustomer
                 );
 
                 bubbleFollow.ShowSlider();

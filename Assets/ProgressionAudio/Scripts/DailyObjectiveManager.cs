@@ -9,8 +9,8 @@ public class DailyObjectiveManager : MonoBehaviour
 
     public TMP_Text ProfitTargetText;
 
-    public int ProfitTarget;
-    public float DailyProfit;
+    public int RevenueTarget;
+    public float DailyRevenue;
 
     public bool IsTargetAchieved = false;
 
@@ -25,32 +25,32 @@ public class DailyObjectiveManager : MonoBehaviour
         int dayIndex = Mathf.Clamp(
             DayManager.CurrentDay - 1,
             0,
-            DayConfiguration.ProfitTargets.Length - 1
+            DayConfiguration.RevenueTargets.Length - 1
         );
 
-        ProfitTarget =
-            DayConfiguration.ProfitTargets[dayIndex];
+        RevenueTarget =
+            DayConfiguration.RevenueTargets[dayIndex];
 
-        DailyProfit = 0;
+        DailyRevenue = 0;
         IsTargetAchieved = false;
 
         UpdateObjectiveText();
     }
 
-    public bool EvaluateDailyResult(float ActualProfit)
+    public bool EvaluateDailyResult(float ActualRevenue)
     {
-        DailyProfit = ActualProfit;
+        DailyRevenue = ActualRevenue;
 
         IsTargetAchieved =
-            DailyProfit >= ProfitTarget;
+            DailyRevenue >= RevenueTarget;
 
         if (IsTargetAchieved)
         {
-            Debug.Log("Daily Target Achieved!");
+            Debug.Log("Daily Revenue Target Achieved!");
         }
         else
         {
-            Debug.Log("Daily Target Not Achieved!");
+            Debug.Log("Daily Revenue Target Not Achieved!");
         }
 
         return IsTargetAchieved;
@@ -58,7 +58,7 @@ public class DailyObjectiveManager : MonoBehaviour
 
     public void TestDailyResult()
     {
-        EvaluateDailyResult(DailyProfit);
+        EvaluateDailyResult(DailyRevenue);
     }
 
     private void UpdateObjectiveText()
@@ -66,7 +66,7 @@ public class DailyObjectiveManager : MonoBehaviour
         if (ProfitTargetText != null)
         {
             ProfitTargetText.text =
-                "Target: RM" + ProfitTarget;
+    "Revenue Goal\nRM" + RevenueTarget;
         }
     }
 }

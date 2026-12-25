@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class DailyReportUI : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class DailyReportUI : MonoBehaviour
     public Button nextDayButton;
     public Button retryDayButton;
 
+    [Header("Game Completion")]
+    public GameObject gameCompletionPanel;
+    public TMP_Text nextDayButtonText;
+
     [Header("Day Settings")]
     public int currentDay = 1;
 
@@ -21,7 +26,6 @@ public class DailyReportUI : MonoBehaviour
     public Image reportBackgroundImage;
     public Sprite successBackground;
     public Sprite failedBackground;
-
 
     private bool dayFailed = false;
 
@@ -34,6 +38,9 @@ public class DailyReportUI : MonoBehaviour
 
         if (reportPanel != null)
             reportPanel.SetActive(false);
+
+        if (gameCompletionPanel != null)
+            gameCompletionPanel.SetActive(false);
     }
 
     public void ShowReport()
@@ -46,13 +53,10 @@ public class DailyReportUI : MonoBehaviour
             return;
         }
 
-        // Keep the displayed day synchronized.
         currentDay = finance.currentDay;
 
-        // Calculate the financial results.
         finance.EndDay();
 
-        // Business fails only when balance is zero or negative.
         dayFailed = finance.balance <= 0f;
 
         if (reportBackgroundImage != null)
@@ -103,6 +107,12 @@ public class DailyReportUI : MonoBehaviour
             }
         }
 
+        if (nextDayButtonText != null)
+        {
+            nextDayButtonText.text =
+                currentDay >= 4 ? "FINISH" : "NEXT DAY";
+        }
+
         if (nextDayButton != null)
             nextDayButton.gameObject.SetActive(!dayFailed);
 
@@ -123,26 +133,51 @@ public class DailyReportUI : MonoBehaviour
         if (finance == null)
             return;
 
-        if (reportPanel != null)
-            reportPanel.SetActive(false);
+        // Complete the game after Day 4.
+        if (finance.currentDay >= 4)
+        {
+            Debug.Log("All business days completed!");
 
-        // Advance to the next day.
+            if (gameCompletionPanel == null)
+            {
+                Debug.LogError(
+                    "GameCompletionPanel is not assigned!");
+                return;
+            }
+
+            if (reportPanel != null)
+                reportPanel.SetActive(false);
+
+            gameCompletionPanel.SetActive(true);
+
+            return;
+        }
+
+        // Advance to the next business day.
         finance.currentDay++;
         currentDay = finance.currentDay;
 
-        // Reset daily financial records.
         finance.StartNewDay();
-
-        // Save the new day's starting financial state.
         finance.SaveDayStart();
 
-        // Save the new day's starting inventory.
         if (InventoryManager.Instance != null)
         {
             InventoryManager.Instance.SaveDayStart();
         }
 
+        if (reportPanel != null)
+            reportPanel.SetActive(false);
+
         Debug.Log("Starting Day " + currentDay);
+
+        SceneManager.LoadScene("FoodStallScene");
+    }
+
+    public void BackToMainMenu()
+    {
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("MainMenuScene");
     }
 
     public void RetryDay()
@@ -155,10 +190,8 @@ public class DailyReportUI : MonoBehaviour
         if (finance == null)
             return;
 
-        // Restore the day's starting financial state.
         finance.RestoreDayStart();
 
-        // Restore ingredient stock.
         if (InventoryManager.Instance != null)
         {
             InventoryManager.Instance.RestoreDayStart();

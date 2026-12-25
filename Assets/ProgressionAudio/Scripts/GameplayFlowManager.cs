@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using TMPro;
 
 public class GameplayFlowManager : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class GameplayFlowManager : MonoBehaviour
 
     [Header("Daily Report System")]
     public DailyReportUI DailyReportUI;
+
+    [Header("Customer Counter HUD")]
+    public TMP_Text CustomerCountText;
 
     private bool businessStarted = false;
     private bool businessEnded = false;
@@ -72,14 +76,33 @@ public class GameplayFlowManager : MonoBehaviour
 
     private void Update()
     {
-        if (businessStarted &&
-            !businessEnded &&
-            !BusinessTimer.IsBusinessOpen)
+        UpdateCustomerCount();
+
+        if (!businessStarted || businessEnded)
+            return;
+
+        if (Time.timeScale == 0f)
+            return;
+
+        if (!BusinessTimer.IsBusinessOpen ||
+            CustomerSpawner.AllCustomersFinished)
         {
             FinishBusiness();
         }
     }
+    private void UpdateCustomerCount()
+    {
+        if (CustomerCountText == null ||
+            CustomerSpawner == null ||
+            businessEnded)
+            return;
 
+        CustomerCountText.text =
+            "Customers\n" +
+            CustomerSpawner.FinishedCustomers +
+            "/" +
+            CustomerSpawner.TotalCustomers;
+    }
     public void FinishBusiness()
     {
         if (!businessStarted || businessEnded)

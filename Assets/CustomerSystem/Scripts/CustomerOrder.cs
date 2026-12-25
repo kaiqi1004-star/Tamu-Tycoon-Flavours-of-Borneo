@@ -51,6 +51,11 @@ public class CustomerOrder : MonoBehaviour
 
     public void SetupDay(int day)
     {
+        if (foodMenuManager != null)
+        {
+            foodMenuManager.SetDay(day);
+        }
+
         dailyOrders.Clear();
 
         if (day == 1)
@@ -127,16 +132,40 @@ public class CustomerOrder : MonoBehaviour
     void AddOrder(params string[] foods)
     {
         OrderData order = new OrderData();
-        order.foodItems.AddRange(foods);
+
+        foreach (string food in foods)
+        {
+            if (foodMenuManager != null &&
+                foodMenuManager.IsFoodAvailable(food))
+            {
+                order.foodItems.Add(food);
+            }
+            else
+            {
+                order.foodItems.Add("Laksa Sarawak");
+            }
+        }
+
         dailyOrders.Add(order);
     }
 
     void AddSpecialOrder(params object[] data)
     {
+        string firstFood = data[0].ToString();
+        string secondFood = data[1].ToString();
+
+        if (foodMenuManager == null ||
+            !foodMenuManager.IsFoodAvailable(firstFood) ||
+            !foodMenuManager.IsFoodAvailable(secondFood))
+        {
+            AddOrder(firstFood, secondFood);
+            return;
+        }
+
         OrderData order = new OrderData();
 
-        order.foodItems.Add(data[0].ToString());
-        order.foodItems.Add(data[1].ToString());
+        order.foodItems.Add(firstFood);
+        order.foodItems.Add(secondFood);
 
         order.isSpecialCustomer = true;
         order.tipAmount = (int)data[2];
