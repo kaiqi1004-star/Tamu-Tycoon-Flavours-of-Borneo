@@ -178,7 +178,7 @@ public class CustomerSatisfaction : MonoBehaviour
         // Change customer face
         if (faceImage != null)
         {
-            if (satisfaction >= 70)
+            if (satisfaction >= 60)
                 faceImage.sprite = happyFace;
             else if (satisfaction >= 30)
                 faceImage.sprite = neutralFace;
