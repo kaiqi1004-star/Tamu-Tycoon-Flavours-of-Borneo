@@ -14,7 +14,9 @@ public class CustomerFoodService : MonoBehaviour
 
     [Header("Customer")]
     public CustomerMovement currentCustomer;
-
+  
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
     private class ServingRecord
     {
         public OrderData order;
@@ -93,6 +95,12 @@ public class CustomerFoodService : MonoBehaviour
             record.laksaServed++;
             UpdateRemainingOrder(record);
             CheckOrderComplete(record);
+
+            // Complete the cooking tutorial after successful serving.
+            if (cookingTutorialManager != null)
+            {
+                cookingTutorialManager.PerformAction("Serve");
+            }
         }
     }
 

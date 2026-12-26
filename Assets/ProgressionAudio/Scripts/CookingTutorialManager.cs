@@ -16,33 +16,47 @@ public class CookingTutorialManager : MonoBehaviour
     public bool IsCookingTutorialActive = false;
     public bool IsCookingTutorialCompleted = false;
 
-    public string[] RequiredActions =
+    private void Awake()
     {
-        "Bowl",
-        "RiceVermicelli",
-        "LaksaBroth",
-        "Prawn",
-        "EggStrips",
-        "Garnish",
-        "Cook",
-        "Serve"
-    };
+        IsCookingTutorialCompleted =
+            PlayerPrefs.GetInt(
+                "IsCookingTutorialCompleted", 0
+            ) == 1;
+    }
+
+    public string[] RequiredActions =
+{
+    "RiceVermicelli",
+    "Cook",
+    "LaksaBroth",
+    "Prawn",
+    "EggStrips",
+    "Garnish",
+    "Serve"
+};
 
     [TextArea(2, 4)]
     public string[] Instructions =
     {
-        "Tap the bowl to begin preparing Laksa Sarawak.",
-        "Add the rice vermicelli.",
-        "Add the laksa broth.",
-        "Add the prawns.",
-        "Add the egg strips.",
-        "Add the garnish.",
-        "Cook the Laksa Sarawak and wait until it is ready.",
-        "Serve the completed Laksa Sarawak to the customer."
-    };
+    "Tap the rice vermicelli to begin preparing Laksa.",
+    "Tap the stove and wait for the broth to finish cooking.",
+    "Tap the stove again to add broth to the bowl.",
+    "Tap the prawns to add them to the bowl.",
+    "Tap the egg strips to add them to the bowl.",
+    "Add the garnish to complete your Laksa Sarawak.",
+    "Select a customer's order, then tap the completed Laksa to serve."
+};
 
     public void StartCookingTutorial()
     {
+        if (IsCookingTutorialCompleted ||
+            IsCookingTutorialActive)
+            return;
+
+        if (FinanceManager.Instance != null &&
+            FinanceManager.Instance.currentDay != 1)
+            return;
+
         CurrentStep = 0;
         IsCookingTutorialActive = true;
         IsCookingTutorialCompleted = false;
@@ -51,7 +65,8 @@ public class CookingTutorialManager : MonoBehaviour
         DialoguePanel.SetActive(false);
         CookingTutorialPanel.SetActive(true);
 
-        Image background = TutorialPanel.GetComponent<Image>();
+        Image background =
+            TutorialPanel.GetComponent<Image>();
 
         if (background != null)
         {
@@ -60,28 +75,41 @@ public class CookingTutorialManager : MonoBehaviour
 
         UpdateInstruction();
     }
+    public bool CanPerformAction(string actionName)
+    {
+        // Allow normal gameplay outside the tutorial.
+        if (!IsCookingTutorialActive)
+            return true;
 
+        if (CurrentStep < 0 ||
+            CurrentStep >= RequiredActions.Length)
+            return false;
+
+        // Only allow the current tutorial action.
+        if (actionName == RequiredActions[CurrentStep])
+            return true;
+
+        Debug.Log("Follow the Mentor's instruction first!");
+
+        return false;
+    }
     public void PerformAction(string ActionName)
     {
         if (!IsCookingTutorialActive)
             return;
 
-        if (ActionName == RequiredActions[CurrentStep])
-        {
-            CurrentStep++;
+        if (!CanPerformAction(ActionName))
+            return;
 
-            if (CurrentStep >= RequiredActions.Length)
-            {
-                CompleteCookingTutorial();
-            }
-            else
-            {
-                UpdateInstruction();
-            }
+        CurrentStep++;
+
+        if (CurrentStep >= RequiredActions.Length)
+        {
+            CompleteCookingTutorial();
         }
         else
         {
-            Debug.Log("Follow the Mentor's instruction first!");
+            UpdateInstruction();
         }
     }
 
@@ -104,11 +132,19 @@ public class CookingTutorialManager : MonoBehaviour
         IsCookingTutorialActive = false;
         IsCookingTutorialCompleted = true;
 
+        // Save tutorial completion status.
+        PlayerPrefs.SetInt(
+            "IsCookingTutorialCompleted", 1
+        );
+
+        PlayerPrefs.Save();
+
         CookingTutorialPanel.SetActive(false);
         TutorialPanel.SetActive(false);
         DialoguePanel.SetActive(true);
 
-        Image background = TutorialPanel.GetComponent<Image>();
+        Image background =
+            TutorialPanel.GetComponent<Image>();
 
         if (background != null)
         {

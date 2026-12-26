@@ -192,7 +192,10 @@ public class ShopManager : MonoBehaviour
         finance.UnlockTehCPeng();
 
         if (finance.tehCPengUnlocked)
+        {
             ShowMessage("Teh C Peng unlocked successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -228,7 +231,10 @@ public class ShopManager : MonoBehaviour
         finance.UpgradeStove();
 
         if (finance.stoveUpgraded)
+        {
             ShowMessage("Stove upgraded successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -264,7 +270,10 @@ public class ShopManager : MonoBehaviour
         finance.UnlockKekLapis();
 
         if (finance.kekLapisUnlocked)
+        {
             ShowMessage("Kek Lapis unlocked successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -283,6 +292,7 @@ public class ShopManager : MonoBehaviour
         if (finance.BuyIngredients(ingredientPackPrice))
         {
             inventory.AddIngredientPack();
+            SaveManager.SaveProgress();
 
             ShowMessage(
                 "Ingredient Pack purchased! +" +

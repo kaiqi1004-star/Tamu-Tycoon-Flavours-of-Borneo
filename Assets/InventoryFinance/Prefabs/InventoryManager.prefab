@@ -44,5 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1399dac69284c38499172bd52ee69f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  laksaPortions: 5
-  portionsPerPack: 5
+  startingLaksaPortions: 8
+  laksaPortions: 8
+  portionsPerPack: 15

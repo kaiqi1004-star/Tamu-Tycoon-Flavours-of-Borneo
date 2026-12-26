@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class TrashManager : MonoBehaviour
@@ -7,7 +6,19 @@ public class TrashManager : MonoBehaviour
     public CakeManager cakeManager;
     public DrinkManager drinkManager;
 
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
+
     private string lastSelectedItem = "";
+
+    private void Start()
+    {
+        if (cookingTutorialManager == null)
+        {
+            cookingTutorialManager =
+                FindAnyObjectByType<CookingTutorialManager>();
+        }
+    }
 
     public void SelectLaksa()
     {
@@ -26,6 +37,14 @@ public class TrashManager : MonoBehaviour
 
     public void DiscardLastItem()
     {
+        // Prevent discarding food during cooking tutorial.
+        if (cookingTutorialManager != null &&
+            cookingTutorialManager.IsCookingTutorialActive)
+        {
+            Debug.Log("Complete or skip the tutorial first!");
+            return;
+        }
+
         switch (lastSelectedItem)
         {
             case "Laksa":

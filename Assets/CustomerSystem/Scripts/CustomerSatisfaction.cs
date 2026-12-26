@@ -15,6 +15,9 @@ public class CustomerSatisfaction : MonoBehaviour
     public CustomerUIFollow uiFollow;
     public CustomerUIFollow bubbleFollow;
 
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
+
     private Slider slider;
     private Image fillImage;
     private CustomerMovement customerMovement;
@@ -28,6 +31,12 @@ public class CustomerSatisfaction : MonoBehaviour
 
     void Start()
     {
+        if (cookingTutorialManager == null)
+        {
+            cookingTutorialManager =
+                FindAnyObjectByType<CookingTutorialManager>();
+        }
+
         slider = GetComponent<Slider>();
 
         if (slider != null)
@@ -61,6 +70,13 @@ public class CustomerSatisfaction : MonoBehaviour
     {
         if (!isWaiting)
             return;
+
+        // Pause customer patience during cooking tutorial.
+        if (cookingTutorialManager != null &&
+            cookingTutorialManager.IsCookingTutorialActive)
+        {
+            return;
+        }
 
         remainingTime -= Time.deltaTime;
 

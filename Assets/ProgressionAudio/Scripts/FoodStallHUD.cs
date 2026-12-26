@@ -8,6 +8,23 @@ public class FoodStallHUD : MonoBehaviour
 
     private void Start()
     {
+        if (MenuNavigation.ShouldLoadSavedGame)
+        {
+            if (SaveManager.LoadProgress())
+            {
+                MenuNavigation.ShouldLoadSavedGame = false;
+            }
+            else
+            {
+                Debug.LogWarning("Failed to load saved game!");
+                return;
+            }
+        }
+        else
+        {
+            SaveManager.SaveProgress();
+        }
+
         RefreshHUD();
     }
 

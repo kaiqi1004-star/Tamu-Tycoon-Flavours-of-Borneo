@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 using System.Collections;
@@ -36,12 +35,31 @@ public class CookingManager : MonoBehaviour
     public Sprite failedBackground;
 
     private List<string> selectedIngredients = new List<string>();
+
     private bool brothReady = false;
     private bool isCooking = false;
-
     private bool IsStoveUpgraded = false;
 
     public float cookingTime = 10f;
+
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
+
+    private bool CanPerformTutorialAction(string action)
+    {
+        if (cookingTutorialManager == null)
+            return true;
+
+        return cookingTutorialManager.CanPerformAction(action);
+    }
+
+    private void NotifyTutorial(string action)
+    {
+        if (cookingTutorialManager != null)
+        {
+            cookingTutorialManager.PerformAction(action);
+        }
+    }
 
     public void SetStoveUpgrade(bool upgraded)
     {
@@ -62,8 +80,28 @@ public class CookingManager : MonoBehaviour
 
     public void SelectIngredient(string ingredient)
     {
+        // Validate tutorial action before changing ingredients.
+        string tutorialAction = ingredient;
 
-        FindAnyObjectByType<TrashManager>().SelectLaksa();
+        if (ingredient == "Bihun")
+        {
+            tutorialAction = "RiceVermicelli";
+        }
+        else if (ingredient == "Egg Strips")
+        {
+            tutorialAction = "EggStrips";
+        }
+
+        if (!CanPerformTutorialAction(tutorialAction))
+            return;
+
+        TrashManager trashManager =
+            FindAnyObjectByType<TrashManager>();
+
+        if (trashManager != null)
+        {
+            trashManager.SelectLaksa();
+        }
 
         if (selectedIngredients.Contains(ingredient))
             return;
@@ -91,6 +129,8 @@ public class CookingManager : MonoBehaviour
 
             selectedIngredients.Add("Bihun");
             bowlDisplay.sprite = bihunBowl;
+
+            NotifyTutorial("RiceVermicelli");
         }
         else if (ingredient == "Prawn")
         {
@@ -102,6 +142,8 @@ public class CookingManager : MonoBehaviour
 
             selectedIngredients.Add("Prawn");
             bowlDisplay.sprite = prawnBowl;
+
+            NotifyTutorial("Prawn");
         }
         else if (ingredient == "Egg Strips")
         {
@@ -113,6 +155,8 @@ public class CookingManager : MonoBehaviour
 
             selectedIngredients.Add("Egg Strips");
             bowlDisplay.sprite = eggStripsBowl;
+
+            NotifyTutorial("EggStrips");
         }
         else if (ingredient == "Garnish")
         {
@@ -124,6 +168,8 @@ public class CookingManager : MonoBehaviour
 
             selectedIngredients.Add("Garnish");
             bowlDisplay.sprite = completedLaksa;
+
+            NotifyTutorial("Garnish");
         }
 
         cookingText.text = "Selected Ingredients:\n" +
@@ -132,6 +178,12 @@ public class CookingManager : MonoBehaviour
 
     private void Start()
     {
+        if (cookingTutorialManager == null)
+        {
+            cookingTutorialManager =
+                FindAnyObjectByType<CookingTutorialManager>();
+        }
+
         brothServings = Mathf.Max(1, brothServings);
 
         cookingTime = 10f;
@@ -158,11 +210,18 @@ public class CookingManager : MonoBehaviour
             return;
         }
 
+        // Prevent cooking broth before the tutorial allows it.
+        if (!CanPerformTutorialAction("Cook"))
+            return;
+
         StartCoroutine(CookBroth());
     }
 
     public void ServeBroth()
     {
+        if (!CanPerformTutorialAction("LaksaBroth"))
+            return;
+
         if (!brothReady || remainingServings <= 0)
         {
             stoveTimerText.text = "Cook the broth first!";
@@ -198,6 +257,8 @@ public class CookingManager : MonoBehaviour
 
         stoveTimerText.text = "Broth added to bowl!";
 
+        NotifyTutorial("LaksaBroth");
+
         cookingText.text = "Selected Ingredients:\n" +
                            string.Join(", ", selectedIngredients);
     }
@@ -206,7 +267,9 @@ public class CookingManager : MonoBehaviour
     {
         isCooking = true;
 
-        float currentCookingTime = IsStoveUpgraded ? 7f : cookingTime;
+        float currentCookingTime =
+            IsStoveUpgraded ? 7f : cookingTime;
+
         float totalCookingTime = currentCookingTime;
 
         cookingIndicator.SetActive(true);
@@ -235,12 +298,22 @@ public class CookingManager : MonoBehaviour
 
         stoveTimerText.text = "Laksa broth is ready!";
 
+        NotifyTutorial("Cook");
+
         cookingIndicator.SetActive(false);
         cookingProgressBar.value = 0f;
     }
 
     public void ServeLaksa()
     {
+        // During tutorial, serving must use CustomerFoodService.
+        if (cookingTutorialManager != null &&
+            cookingTutorialManager.IsCookingTutorialActive)
+        {
+            cookingText.text = "Select a customer's order first!";
+            return;
+        }
+
         if (!selectedIngredients.Contains("Garnish"))
         {
             cookingText.text = "Laksa is not completed yet!";
@@ -254,10 +327,14 @@ public class CookingManager : MonoBehaviour
 
     public bool TryServeLaksa()
     {
+        if (!CanPerformTutorialAction("Serve"))
+            return false;
+
         if (!IsLaksaReady)
             return false;
 
         ResetLaksaBowl();
+
         return true;
     }
 
@@ -271,6 +348,16 @@ public class CookingManager : MonoBehaviour
 
     public void DiscardLaksa()
     {
+        // Prevent discarding ingredients during tutorial.
+        if (cookingTutorialManager != null &&
+            cookingTutorialManager.IsCookingTutorialActive)
+        {
+            cookingText.text =
+                "Complete or skip the tutorial first!";
+
+            return;
+        }
+
         ResetLaksaBowl();
         cookingText.text = "Laksa discarded!";
     }

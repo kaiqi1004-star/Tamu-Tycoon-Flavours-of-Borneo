@@ -16,6 +16,9 @@ public class GameplayFlowManager : MonoBehaviour
     [Header("Notification System")]
     public NotificationManager NotificationManager;
 
+    [Header("Cooking Tutorial System")]
+    public CookingTutorialManager CookingTutorialManager;
+
     [Header("Daily Report System")]
     public DailyReportUI DailyReportUI;
 
@@ -45,9 +48,12 @@ public class GameplayFlowManager : MonoBehaviour
             FoodMenuManager == null ||
             NotificationManager == null)
         {
-            Debug.LogError("GameplayFlowManager references are missing!");
+            Debug.LogError(
+                "GameplayFlowManager references are missing!"
+            );
             return;
         }
+
         DayManager.SyncDayFromFinance();
 
         int day = DayManager.CurrentDay;
@@ -60,9 +66,22 @@ public class GameplayFlowManager : MonoBehaviour
 
         BusinessTimer.PrepareTimer();
 
+        // Save starting financial state.
         finance.SaveDayStart();
 
+        // Save starting ingredient stock.
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.SaveDayStart();
+        }
+
         NotificationManager.CloseNotification();
+
+        // Start cooking tutorial before spawning customers.
+        if (day == 1 && CookingTutorialManager != null)
+        {
+            CookingTutorialManager.StartCookingTutorial();
+        }
 
         BusinessTimer.StartBusiness();
 

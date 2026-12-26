@@ -5,23 +5,50 @@ using UnityEngine.SceneManagement;
 public class MenuNavigation : MonoBehaviour
 {
     public Button ContinueButton;
-
+    public static bool ShouldLoadSavedGame = false;
     private void Start()
     {
-        ContinueButton.interactable =
-            PlayerPrefs.GetInt("HasSavedGame", 0) == 1;
+        if (ContinueButton != null)
+        {
+            ContinueButton.interactable =
+                PlayerPrefs.GetInt("HasSavedGame", 0) == 1;
+        }
     }
 
     public void StartNewGame()
     {
-        PlayerPrefs.DeleteKey("HasSavedGame");
-        PlayerPrefs.DeleteKey("CurrentDay");
-        PlayerPrefs.DeleteKey("IsTutorialCompleted");
-        PlayerPrefs.DeleteKey("IsCookingTutorialCompleted");
+        ShouldLoadSavedGame = false;
+        SaveManager.ClearProgress();
 
-        PlayerPrefs.Save();
+        if (FinanceManager.Instance != null)
+        {
+            FinanceManager finance = FinanceManager.Instance;
 
-        ContinueButton.interactable = false;
+            finance.currentDay = 1;
+            finance.balance = finance.startingBalance;
+
+            finance.tehCPengUnlocked = false;
+            finance.stoveUpgraded = false;
+            finance.kekLapisUnlocked = false;
+
+            finance.StartNewDay();
+            finance.SaveDayStart();
+        }
+
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager inventory = InventoryManager.Instance;
+
+            inventory.laksaPortions =
+                inventory.startingLaksaPortions;
+
+            inventory.SaveDayStart();
+        }
+
+        if (ContinueButton != null)
+            ContinueButton.interactable = false;
+
+        Debug.Log("New Game Started!");
     }
 
     public void OpenFoodStall()
@@ -40,6 +67,8 @@ public class MenuNavigation : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("HasSavedGame", 0) == 1)
         {
+            ShouldLoadSavedGame = true;
+
             SceneManager.LoadScene("FoodStallScene");
         }
     }

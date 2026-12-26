@@ -5,10 +5,11 @@ public class InventoryManager : MonoBehaviour
     public static InventoryManager Instance { get; private set; }
 
     [Header("Ingredient Inventory")]
+    public int startingLaksaPortions = 8;
     public int laksaPortions = 0;
 
     [Header("Pack Settings")]
-    public int portionsPerPack = 5;
+    public int portionsPerPack = 8;
 
     private void Awake()
     {
@@ -20,6 +21,9 @@ public class InventoryManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        laksaPortions = startingLaksaPortions;
+        SaveDayStart();
 
         Debug.Log("Inventory System Started!");
     }
@@ -69,6 +73,14 @@ public class InventoryManager : MonoBehaviour
         laksaPortions = dayStartingLaksaPortions;
 
         Debug.Log("Ingredient stock restored!");
+    }
+    public void ResetForNewGame()
+    {
+        laksaPortions = startingLaksaPortions;
+
+        SaveDayStart();
+
+        Debug.Log("Inventory reset for new game!");
     }
 
 }

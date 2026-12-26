@@ -15,6 +15,17 @@ public class CustomerSpawner : MonoBehaviour
     public float spawnInterval = 2f;
     public int maxActiveCustomers = 2;
     public bool autoStartDay = true;
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
+
+    private bool wasTutorialActive = false;
+
+    private bool IsTutorialActive =>
+        cookingTutorialManager != null &&
+        cookingTutorialManager.IsCookingTutorialActive;
+
+    private int CurrentCustomerLimit =>
+        IsTutorialActive ? 1 : maxActiveCustomers;
 
     private List<CustomerMovement> availableCustomers =
         new List<CustomerMovement>();
@@ -30,6 +41,12 @@ public class CustomerSpawner : MonoBehaviour
 
     void Start()
     {
+        if (cookingTutorialManager == null)
+        {
+            cookingTutorialManager =
+                FindAnyObjectByType<CookingTutorialManager>();
+        }
+
         foreach (CustomerMovement customer in customers)
         {
             if (customer != null)
@@ -48,7 +65,19 @@ public class CustomerSpawner : MonoBehaviour
             StartDay();
         }
     }
+    void Update()
+    {
+        bool tutorialActive = IsTutorialActive;
 
+        if (wasTutorialActive &&
+            !tutorialActive &&
+            isDayRunning)
+        {
+            StartCoroutine(SpawnInitialCustomers());
+        }
+
+        wasTutorialActive = tutorialActive;
+    }
     public void StartDay()
     {
         if (orderManager == null)
@@ -103,7 +132,7 @@ public class CustomerSpawner : MonoBehaviour
         if (!isDayRunning)
             return;
 
-        if (activeCustomers >= maxActiveCustomers)
+        if (activeCustomers >= CurrentCustomerLimit)
             return;
 
         if (availableCustomers.Count == 0)
