@@ -15,6 +15,7 @@ public class CustomerMovement : MonoBehaviour
     private Animator animator;
     private CustomerSpawner spawner;
     private OrderData currentOrder;
+    
 
     public OrderData CurrentOrder => currentOrder;
     public bool IsWaitingForFood =>
@@ -82,8 +83,8 @@ public class CustomerMovement : MonoBehaviour
             if (bubbleFollow != null && currentOrder != null)
             {
                 bubbleFollow.SetOrderDetails(
-                    currentOrder.GetOrderDescription()
-                );
+    currentOrder.GetOrderDescription()
+);
 
                 int laksaCount = 0;
                 int tehCount = 0;

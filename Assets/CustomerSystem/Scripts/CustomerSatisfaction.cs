@@ -17,6 +17,11 @@ public class CustomerSatisfaction : MonoBehaviour
 
     [Header("Cooking Tutorial")]
     public CookingTutorialManager cookingTutorialManager;
+    // NEW: Customer Face
+    public Image faceImage;
+    public Sprite happyFace;
+    public Sprite neutralFace;
+    public Sprite angryFace;
 
     private Slider slider;
     private Image fillImage;
@@ -183,14 +188,26 @@ public class CustomerSatisfaction : MonoBehaviour
 
         slider.value = satisfaction;
 
-        if (fillImage == null)
-            return;
+        // Change slider colour
+        if (fillImage != null)
+        {
+            if (satisfaction > 60)
+                fillImage.color = Color.green;
+            else if (satisfaction > 30)
+                fillImage.color = Color.yellow;
+            else
+                fillImage.color = Color.red;
+        }
 
-        if (satisfaction > 60)
-            fillImage.color = Color.green;
-        else if (satisfaction > 30)
-            fillImage.color = Color.yellow;
-        else
-            fillImage.color = Color.red;
+        // Change customer face
+        if (faceImage != null)
+        {
+            if (satisfaction >= 60)
+                faceImage.sprite = happyFace;
+            else if (satisfaction >= 30)
+                faceImage.sprite = neutralFace;
+            else
+                faceImage.sprite = angryFace;
+        }
     }
 }
