@@ -321,4 +321,20 @@ public class FinanceManager : MonoBehaviour
             Debug.Log("Business is still operating.");
         }
     }
+    public void ResetForNewGame()
+    {
+        currentDay = 1;
+
+        balance = startingBalance;
+
+        tehCPengUnlocked = false;
+        stoveUpgraded = false;
+        kekLapisUnlocked = false;
+
+        StartNewDay();
+
+        SaveDayStart();
+
+        Debug.Log("Finance reset for new game!");
+    }
 }

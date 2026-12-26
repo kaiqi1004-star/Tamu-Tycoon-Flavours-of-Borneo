@@ -3,10 +3,11 @@ using UnityEngine;
 
 public class DayConfiguration : MonoBehaviour
 {
-    public int[] CustomerCounts = { 8, 12, 15, 18 };
-    public int[] ProfitTargets = { 30, 50, 70, 100 };
-    public int[] ShopRents = { 10, 15, 20, 25 };
-    public int[] IngredientCosts = { 20, 25, 30, 35 };
+    public int[] CustomerCounts = { 6, 8, 10, 12 };
+
+    public int[] RevenueTargets = { 40, 70, 100, 200 };
+
+    public int[] ShopRents = { 50, 50, 50, 50 };
 
     public string[] NotificationTitles =
     {

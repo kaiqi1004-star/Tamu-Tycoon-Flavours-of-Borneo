@@ -3591,6 +3591,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TutorialPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 927220430642507339, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3059915612097705115, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3778,6 +3782,34 @@ PrefabInstance:
     - target: {fileID: 5384456322021137572, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583544662895848657, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583544662895848657, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583544662895848657, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5583544662895848657, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936421950041128705, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b258e85546e044e4780fe1229a9d12dd, type: 3}
+    - target: {fileID: 6936421950041128705, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6936421950041128705, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8249229258466561241, guid: 57c54b363420bb7439ea6fcbd0a01f29, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size

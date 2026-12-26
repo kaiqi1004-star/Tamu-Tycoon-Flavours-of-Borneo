@@ -15,6 +15,14 @@ public class CustomerSatisfaction : MonoBehaviour
     public CustomerUIFollow uiFollow;
     public CustomerUIFollow bubbleFollow;
 
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager cookingTutorialManager;
+    // NEW: Customer Face
+    public Image faceImage;
+    public Sprite happyFace;
+    public Sprite neutralFace;
+    public Sprite angryFace;
+
     private Slider slider;
     private Image fillImage;
     private CustomerMovement customerMovement;
@@ -28,6 +36,12 @@ public class CustomerSatisfaction : MonoBehaviour
 
     void Start()
     {
+        if (cookingTutorialManager == null)
+        {
+            cookingTutorialManager =
+                FindAnyObjectByType<CookingTutorialManager>();
+        }
+
         slider = GetComponent<Slider>();
 
         if (slider != null)
@@ -61,6 +75,13 @@ public class CustomerSatisfaction : MonoBehaviour
     {
         if (!isWaiting)
             return;
+
+        // Pause customer patience during cooking tutorial.
+        if (cookingTutorialManager != null &&
+            cookingTutorialManager.IsCookingTutorialActive)
+        {
+            return;
+        }
 
         remainingTime -= Time.deltaTime;
 
@@ -133,6 +154,15 @@ public class CustomerSatisfaction : MonoBehaviour
         UpdateSlider();
     }
 
+    public void StopWaiting()
+    {
+        ResetSatisfaction();
+
+        HideCustomerUI();
+
+        customerMovement = null;
+    }
+
     void ShowCustomerUI()
     {
         if (uiFollow != null)
@@ -158,14 +188,26 @@ public class CustomerSatisfaction : MonoBehaviour
 
         slider.value = satisfaction;
 
-        if (fillImage == null)
-            return;
+        // Change slider colour
+        if (fillImage != null)
+        {
+            if (satisfaction > 60)
+                fillImage.color = Color.green;
+            else if (satisfaction > 30)
+                fillImage.color = Color.yellow;
+            else
+                fillImage.color = Color.red;
+        }
 
-        if (satisfaction > 60)
-            fillImage.color = Color.green;
-        else if (satisfaction > 30)
-            fillImage.color = Color.yellow;
-        else
-            fillImage.color = Color.red;
+        // Change customer face
+        if (faceImage != null)
+        {
+            if (satisfaction >= 60)
+                faceImage.sprite = happyFace;
+            else if (satisfaction >= 30)
+                faceImage.sprite = neutralFace;
+            else
+                faceImage.sprite = angryFace;
+        }
     }
 }

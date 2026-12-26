@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -7,6 +6,9 @@ public class BusinessTimer : MonoBehaviour
     public DayManager DayManager;
     public TMP_Text TimerText;
 
+    [Header("Cooking Tutorial")]
+    public CookingTutorialManager CookingTutorialManager;
+
     public float RemainingTime;
     public bool IsBusinessOpen = false;
 
@@ -14,23 +16,31 @@ public class BusinessTimer : MonoBehaviour
 
     private void Start()
     {
+        DayManager.SyncDayFromFinance();
         PrepareTimer();
     }
 
     private void Update()
     {
-        if (IsBusinessOpen)
+        if (!IsBusinessOpen)
+            return;
+
+        // Pause the business timer during cooking tutorial.
+        if (CookingTutorialManager != null &&
+            CookingTutorialManager.IsCookingTutorialActive)
         {
-            RemainingTime -= Time.deltaTime;
-
-            if (RemainingTime <= 0)
-            {
-                RemainingTime = 0;
-                EndBusiness();
-            }
-
-            UpdateTimerText();
+            return;
         }
+
+        RemainingTime -= Time.deltaTime;
+
+        if (RemainingTime <= 0)
+        {
+            RemainingTime = 0;
+            EndBusiness();
+        }
+
+        UpdateTimerText();
     }
 
     public void PrepareTimer()
@@ -74,7 +84,7 @@ public class BusinessTimer : MonoBehaviour
         if (TimerText != null)
         {
             TimerText.text =
-                $"{minutes:00}:{seconds:00}";
+                $"Time\n{minutes:00}:{seconds:00}";
         }
     }
 }

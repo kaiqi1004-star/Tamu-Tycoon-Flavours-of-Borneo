@@ -15,8 +15,11 @@ public class CustomerMovement : MonoBehaviour
     private Animator animator;
     private CustomerSpawner spawner;
     private OrderData currentOrder;
+    
 
     public OrderData CurrentOrder => currentOrder;
+    public bool IsWaitingForFood =>
+    isActiveCustomer && hasArrived && !isLeaving;
 
     private bool hasArrived = false;
     private bool isLeaving = false;
@@ -73,13 +76,6 @@ public class CustomerMovement : MonoBehaviour
         {
             hasArrived = true;
 
-            CustomerFoodService foodService =
-                FindAnyObjectByType<CustomerFoodService>();
-
-            if (foodService != null)
-            {
-                foodService.SetCustomer(this);
-            }
 
             if (animator != null)
                 animator.SetBool("IsWalking", false);
@@ -87,7 +83,33 @@ public class CustomerMovement : MonoBehaviour
             if (bubbleFollow != null && currentOrder != null)
             {
                 bubbleFollow.SetOrderDetails(
-                    currentOrder.GetOrderDescription()
+    currentOrder.GetOrderDescription()
+);
+
+                int laksaCount = 0;
+                int tehCount = 0;
+                int kekCount = 0;
+
+                foreach (string food in currentOrder.foodItems)
+                {
+                    if (food == "Laksa Sarawak")
+                        laksaCount++;
+
+                    else if (food == "Teh C Peng Special")
+                        tehCount++;
+
+                    else if (food == "Kek Lapis")
+                        kekCount++;
+                }
+
+                bubbleFollow.UpdateFoodItems(
+    laksaCount,
+    tehCount,
+    kekCount
+);
+
+                bubbleFollow.SetSpecialCustomer(
+                    currentOrder.isSpecialCustomer
                 );
 
                 bubbleFollow.ShowSlider();
@@ -143,4 +165,27 @@ public class CustomerMovement : MonoBehaviour
         if (spawner != null)
             spawner.CustomerFinished(this);
     }
+
+    public void ForceStopCustomer()
+    {
+        isActiveCustomer = false;
+        hasArrived = false;
+        isLeaving = false;
+
+        if (satisfaction != null)
+            satisfaction.StopWaiting();
+
+        if (bubbleFollow != null)
+            bubbleFollow.HideSlider();
+
+        if (animator != null)
+            animator.SetBool("IsWalking", false);
+
+        currentOrder = null;
+        spawner = null;
+
+        gameObject.SetActive(false);
+    }
+
 }
+

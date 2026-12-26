@@ -15,6 +15,9 @@ public class DrinkManager : MonoBehaviour
     public Slider drinkProgressBar;
 
     public Sprite completedDrinkSprite;
+    [Header("Unlock UI")]
+    public GameObject drinksButton;
+    public GameObject drinkQueue;
 
     private bool isPreparing = false;
 
@@ -36,6 +39,16 @@ public class DrinkManager : MonoBehaviour
 
         drinkIndicator.SetActive(false);
         drinkProgressBar.value = 0f;
+
+        FinanceManager finance = FinanceManager.Instance;
+
+        bool isUnlocked = finance != null &&
+                          finance.currentDay >= 2 &&
+                          finance.tehCPengUnlocked;
+
+        drinksButton.SetActive(isUnlocked);
+        drinkQueue.SetActive(isUnlocked);
+        drinkStatusText.gameObject.SetActive(isUnlocked);
     }
 
     public void StartPreparingDrink()

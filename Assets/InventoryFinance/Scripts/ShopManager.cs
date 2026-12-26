@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -8,6 +9,7 @@ public class ShopManager : MonoBehaviour
     public TMP_Text balanceText;
     public TMP_Text ingredientCostsText;
     public TMP_Text stockText;
+    public TMP_Text tehCPengPriceText;
     public TMP_Text kekLapisPriceText;
     public TMP_Text stovePriceText;
 
@@ -67,14 +69,26 @@ public class ShopManager : MonoBehaviour
                 " portions";
         }
 
+        // Update Teh C Peng label.
+        if (tehCPengPriceText != null)
+        {
+            tehCPengPriceText.text = finance.tehCPengUnlocked
+                ? "OWNED"
+                : finance.currentDay < 2
+                    ? "Available on Day 2"
+                    : "UNLOCK: RM" +
+                      finance.tehCPengUnlockCost.ToString("0");
+        }
+
         // Update Kek Lapis label.
         if (kekLapisPriceText != null)
         {
             kekLapisPriceText.text = finance.kekLapisUnlocked
                 ? "OWNED"
                 : finance.currentDay < 4
-                    ? "Complete Day 3 to unlock"
-                    : "UNLOCK: RM80";
+                    ? "Available on Day 4"
+                    : "UNLOCK: RM" +
+                      finance.kekLapisUnlockCost.ToString("0");
         }
 
         // Update Stove label.
@@ -83,22 +97,68 @@ public class ShopManager : MonoBehaviour
             stovePriceText.text = finance.stoveUpgraded
                 ? "OWNED"
                 : finance.currentDay < 3
-                    ? "Complete Day 2 to unlock"
-                    : "UPGRADE: RM50";
+                    ? "Available on Day 3"
+                    : "UPGRADE: RM" +
+                      finance.stoveUpgradeCost.ToString("0");
         }
 
-        // Disable purchased items.
-        if (buyTehButton != null)
-            buyTehButton.interactable =
-                !finance.tehCPengUnlocked;
+        // Update purchase button states.
+        UpdatePurchaseButton(
+            buyTehButton,
+            finance.tehCPengUnlocked,
+            finance.currentDay >= 2,
+            finance.balance >= finance.tehCPengUnlockCost,
+            "UNLOCK"
+        );
 
-        if (upgradeStoveButton != null)
-            upgradeStoveButton.interactable =
-                !finance.stoveUpgraded;
+        UpdatePurchaseButton(
+            upgradeStoveButton,
+            finance.stoveUpgraded,
+            finance.currentDay >= 3,
+            finance.balance >= finance.stoveUpgradeCost,
+            "UPGRADE"
+        );
 
-        if (buyKekLapisButton != null)
-            buyKekLapisButton.interactable =
-                !finance.kekLapisUnlocked;
+        UpdatePurchaseButton(
+            buyKekLapisButton,
+            finance.kekLapisUnlocked,
+            finance.currentDay >= 4,
+            finance.balance >= finance.kekLapisUnlockCost,
+            "UNLOCK"
+        );
+
+        if (buyIngredientsButton != null)
+        {
+            buyIngredientsButton.interactable =
+                finance.balance >= ingredientPackPrice;
+        }
+    }
+
+    private void UpdatePurchaseButton(
+        Button button,
+        bool owned,
+        bool available,
+        bool canAfford,
+        string purchaseLabel)
+    {
+        if (button == null)
+            return;
+
+        button.interactable =
+            !owned && available && canAfford;
+
+        TMP_Text buttonText =
+            button.GetComponentInChildren<TMP_Text>(true);
+
+        if (buttonText != null)
+        {
+            if (owned)
+                buttonText.text = "OWNED";
+            else if (!available)
+                buttonText.text = "LOCKED";
+            else
+                buttonText.text = purchaseLabel;
+        }
     }
 
     public void BuyTehCPeng()
@@ -108,6 +168,12 @@ public class ShopManager : MonoBehaviour
         if (finance == null)
         {
             ShowMessage("Finance system unavailable!");
+            return;
+        }
+
+        if (finance.currentDay < 2)
+        {
+            ShowMessage("Complete Day 1 to unlock Teh C Peng!");
             return;
         }
 
@@ -126,7 +192,10 @@ public class ShopManager : MonoBehaviour
         finance.UnlockTehCPeng();
 
         if (finance.tehCPengUnlocked)
+        {
             ShowMessage("Teh C Peng unlocked successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -162,7 +231,10 @@ public class ShopManager : MonoBehaviour
         finance.UpgradeStove();
 
         if (finance.stoveUpgraded)
+        {
             ShowMessage("Stove upgraded successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -198,7 +270,10 @@ public class ShopManager : MonoBehaviour
         finance.UnlockKekLapis();
 
         if (finance.kekLapisUnlocked)
+        {
             ShowMessage("Kek Lapis unlocked successfully!");
+            SaveManager.SaveProgress();
+        }
 
         RefreshShopUI();
     }
@@ -217,6 +292,7 @@ public class ShopManager : MonoBehaviour
         if (finance.BuyIngredients(ingredientPackPrice))
         {
             inventory.AddIngredientPack();
+            SaveManager.SaveProgress();
 
             ShowMessage(
                 "Ingredient Pack purchased! +" +

@@ -49,7 +49,7 @@ MonoBehaviour:
   kekLapisPrice: 12
   tehCPengUnlockCost: 30
   stoveUpgradeCost: 50
-  kekLapisUnlockCost: 80
+  kekLapisUnlockCost: 50
   tehCPengUnlocked: 0
   stoveUpgraded: 0
   kekLapisUnlocked: 0
@@ -61,3 +61,4 @@ MonoBehaviour:
   equipmentCosts: 0
   dailyRent: 50
   dailyProfit: 0
+  currentDay: 1

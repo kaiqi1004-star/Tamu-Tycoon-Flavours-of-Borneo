@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -9,8 +8,27 @@ public class DayManager : MonoBehaviour
 
     public TMP_Text DayText;
 
+    private void Awake()
+    {
+        SyncDayFromFinance();
+    }
+
     private void Start()
     {
+        SyncDayFromFinance();
+    }
+
+    public void SyncDayFromFinance()
+    {
+        if (FinanceManager.Instance != null)
+        {
+            CurrentDay = Mathf.Clamp(
+                FinanceManager.Instance.currentDay,
+                1,
+                MaxDay
+            );
+        }
+
         UpdateDayText();
     }
 
@@ -39,7 +57,7 @@ public class DayManager : MonoBehaviour
     {
         if (DayText != null)
         {
-            DayText.text = "Day " + CurrentDay;
+            DayText.text = "Day\n" + CurrentDay;
         }
     }
 }
