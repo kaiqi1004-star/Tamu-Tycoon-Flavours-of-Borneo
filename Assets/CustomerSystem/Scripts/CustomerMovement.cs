@@ -15,6 +15,7 @@ public class CustomerMovement : MonoBehaviour
     private Animator animator;
     private CustomerSpawner spawner;
     private OrderData currentOrder;
+    private OrderBubbleUI orderBubbleUI;
 
     public OrderData CurrentOrder => currentOrder;
     public bool IsWaitingForFood =>
@@ -27,6 +28,9 @@ public class CustomerMovement : MonoBehaviour
     void Awake()
     {
         animator = GetComponent<Animator>();
+
+        if (bubbleFollow != null)
+            orderBubbleUI = bubbleFollow.GetComponent<OrderBubbleUI>();
     }
 
     public void StartCustomer(OrderData order, CustomerSpawner customerSpawner)
@@ -81,9 +85,14 @@ public class CustomerMovement : MonoBehaviour
 
             if (bubbleFollow != null && currentOrder != null)
             {
-                bubbleFollow.SetOrderDetails(
-                    currentOrder.GetOrderDescription()
-                );
+                if (orderBubbleUI != null)
+                {
+                    orderBubbleUI.ShowOrder(currentOrder);
+                }
+                else
+                {
+                    Debug.LogError("OrderBubbleUI not found!");
+                }
 
                 int laksaCount = 0;
                 int tehCount = 0;
