@@ -62,7 +62,7 @@ public class DailyReportUI : MonoBehaviour
 
         finance.EndDay();
 
-        dayFailed = finance.balance <= 0f;
+      
 
         // Get daily revenue goal.
         int revenueGoal = 0;
@@ -91,6 +91,9 @@ public class DailyReportUI : MonoBehaviour
         bool targetAchieved =
             hasRevenueGoal &&
             finance.dailyRevenue >= revenueGoal;
+        dayFailed =
+    finance.balance <= 0f ||
+    !targetAchieved;
         // Save the completed business report.
         if (!dayFailed)
         {
